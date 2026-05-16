@@ -8,7 +8,7 @@ import QtQuick
 
 Item {
     id: root
-    property string backgroundName: "inferno"
+    property string backgroundName: "burning_city"
 
     // Underlying gradient — visible at the edges when the image is animated.
     Rectangle {

@@ -19,11 +19,11 @@
     <qresource prefix="/cs2">
         <file alias="data/cs2_teams.json">data/cs2_teams.json</file>
         <file alias="data/free_agents.json">data/free_agents.json</file>
-        <file alias="images/bg_inferno.png">images/bg_inferno.png</file>
-        <file alias="images/bg_mirage.png">images/bg_mirage.png</file>
-        <file alias="images/bg_dust2.png">images/bg_dust2.png</file>
-        <file alias="images/bg_nuke.png">images/bg_nuke.png</file>
-        <file alias="images/bg_anubis.png">images/bg_anubis.png</file>
+        <file alias="images/bg_burning_city.png">images/bg_burning_city.png</file>
+        <file alias="images/bg_thunder_peaks.png">images/bg_thunder_peaks.png</file>
+        <file alias="images/bg_cosmic_dawn.png">images/bg_cosmic_dawn.png</file>
+        <file alias="images/bg_frozen_wastes.png">images/bg_frozen_wastes.png</file>
+        <file alias="images/bg_volcanic_sky.png">images/bg_volcanic_sky.png</file>
         <file alias="logos/vitality.svg">logos/vitality.svg</file>
         <file alias="logos/spirit.svg">logos/spirit.svg</file>
         <file alias="logos/mouz.svg">logos/mouz.svg</file>

@@ -59,7 +59,10 @@ Item {
                             Image {
                                 anchors.fill: parent
                                 anchors.margins: 2
-                                source: "qrc:/cs2/images/bg_" + modelData + ".svg"
+                                // Same painted PNG that the page uses, scaled down for the thumbnail.
+                                source: "qrc:/cs2/images/bg_" + modelData + ".png"
+                                sourceSize.width: 336
+                                sourceSize.height: 220
                                 fillMode: Image.PreserveAspectCrop
                                 smooth: true
                             }
@@ -71,7 +74,7 @@ Item {
                                 color: Qt.rgba(0, 0, 0, 0.55)
                                 Text {
                                     anchors.centerIn: parent
-                                    text: modelData.toUpperCase()
+                                    text: modelData.toUpperCase().replace(/_/g, ' ')
                                     color: "#e8f4ff"
                                     font.family: "Inter, Segoe UI, sans-serif"
                                     font.pixelSize: 11

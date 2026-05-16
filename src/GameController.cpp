@@ -28,6 +28,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -110,11 +111,11 @@ void GameController::setReputation(int v)
 QStringList GameController::availableBackgrounds() const
 {
     return {
-        QStringLiteral("inferno"),
-        QStringLiteral("mirage"),
-        QStringLiteral("dust2"),
-        QStringLiteral("nuke"),
-        QStringLiteral("anubis")
+        QStringLiteral("burning_city"),
+        QStringLiteral("thunder_peaks"),
+        QStringLiteral("cosmic_dawn"),
+        QStringLiteral("frozen_wastes"),
+        QStringLiteral("volcanic_sky")
     };
 }
 
@@ -166,6 +167,18 @@ void GameController::loadSettings()
 {
     QSettings s;
     m_background = s.value(QStringLiteral("background"), m_background).toString();
+    // Migrate legacy CS2-map background keys (v0.1.0 -> v0.2.x). Old saves and
+    // QSettings may still reference these by string; remap to the new scenes.
+    static const QHash<QString, QString> kLegacyBackgrounds {
+        { QStringLiteral("inferno"), QStringLiteral("burning_city") },
+        { QStringLiteral("mirage"),  QStringLiteral("cosmic_dawn") },
+        { QStringLiteral("dust2"),   QStringLiteral("volcanic_sky") },
+        { QStringLiteral("nuke"),    QStringLiteral("thunder_peaks") },
+        { QStringLiteral("anubis"),  QStringLiteral("frozen_wastes") },
+    };
+    if (kLegacyBackgrounds.contains(m_background)) {
+        m_background = kLegacyBackgrounds.value(m_background);
+    }
     m_musicVolume = s.value(QStringLiteral("musicVolume"), m_musicVolume).toDouble();
     m_musicEnabled = s.value(QStringLiteral("musicEnabled"), m_musicEnabled).toBool();
     emit backgroundChanged();
