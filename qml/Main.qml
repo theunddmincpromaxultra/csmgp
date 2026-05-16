@@ -58,9 +58,24 @@ ApplicationWindow {
             volume: game.musicEnabled ? game.musicVolume : 0
         }
         Component.onCompleted: if (game.musicEnabled) music.play()
+        // When the user picks a different track in Settings the `source`
+        // binding refreshes and Qt 6's MediaPlayer auto-stops. Kick it
+        // back into PlayingState so swapping tracks doesn't silence the game.
+        onSourceChanged: if (game.musicEnabled) music.play()
+        // Belt-and-braces: once the new media finishes loading make sure
+        // we are actually playing. Covers the case where play() was called
+        // before LoadedMedia and got dropped.
+        onMediaStatusChanged: {
+            if (mediaStatus === MediaPlayer.LoadedMedia
+                && game.musicEnabled
+                && playbackState !== MediaPlayer.PlayingState) {
+                music.play()
+            }
+        }
     }
 
-    // React to live changes from the Settings screen (volume slider / mute).
+    // React to live changes from the Settings screen (volume slider / mute /
+    // track pick).
     Connections {
         target: game
         function onMusicEnabledChanged() {
@@ -69,6 +84,13 @@ ApplicationWindow {
             } else {
                 music.pause()
             }
+        }
+        // Switching tracks emits musicSourceChanged on the controller; the
+        // MediaPlayer's `source` binding already updates, but explicitly
+        // restarting playback here guarantees we're back in PlayingState
+        // even if the new file took an extra frame to load.
+        function onMusicSourceChanged() {
+            if (game.musicEnabled) music.play()
         }
     }
 
