@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Volchay Games — publisher mark shown during the boot splash.
+
+  Composition:
+    * Tactical hex frame in dark steel with a cyan accent inner border.
+    * Stylised wolf head silhouette (a nod to "Volchay" — wolf in Russian),
+      built from straight geometric strokes so it scales cleanly with the
+      cs2-manager visual language.
+    * Wordmark "VOLCHAY GAMES" below the crest, set in a bold, wide
+      letter-spaced sans-serif so it reads as a publisher logo rather than
+      an in-game element.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="hexFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a2030"/>
+      <stop offset="100%" stop-color="#04101a"/>
+    </linearGradient>
+    <linearGradient id="wolfFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7dd9ff"/>
+      <stop offset="100%" stop-color="#3fdcff"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blurred"/>
+      <feMerge>
+        <feMergeNode in="blurred"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer hexagon plate -->
+  <polygon points="300,18 462,80 462,200 300,262 138,200 138,80"
+           fill="url(#hexFill)"
+           stroke="#3fdcff"
+           stroke-width="2.5"
+           filter="url(#glow)"/>
+
+  <!-- Inner hexagon border -->
+  <polygon points="300,40 446,96 446,184 300,240 154,184 154,96"
+           fill="none"
+           stroke="#3fdcff"
+           stroke-width="0.8"
+           opacity="0.55"/>
+
+  <!-- Stylised wolf head silhouette built from straight cuts.
+       Two pointed ears, sharp jaw, eye slits. -->
+  <g fill="url(#wolfFill)" filter="url(#glow)">
+    <!-- Left ear -->
+    <polygon points="232,80 256,60 268,108"/>
+    <!-- Right ear -->
+    <polygon points="368,80 344,60 332,108"/>
+    <!-- Head plate -->
+    <polygon points="240,100 360,100 384,138 372,176 332,200 268,200 228,176 216,138"/>
+    <!-- Snout -->
+    <polygon points="276,176 324,176 312,210 288,210"/>
+  </g>
+
+  <!-- Eye slits cut back to the dark plate -->
+  <g fill="#04101a">
+    <polygon points="258,134 286,134 282,148 262,148"/>
+    <polygon points="314,134 342,134 338,148 318,148"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="300" y="248"
+        text-anchor="middle"
+        font-family="Inter, 'Segoe UI', sans-serif"
+        font-size="22"
+        font-weight="900"
+        fill="#f1fbff"
+        letter-spacing="8">VOLCHAY GAMES</text>
+</svg>

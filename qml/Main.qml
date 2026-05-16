@@ -115,6 +115,7 @@ ApplicationWindow {
             else if (target === "create")     return "qrc:/qml/pages/CreateTeamPage.qml"
             else if (target === "choose")     return "qrc:/qml/pages/ChooseTeamPage.qml"
             else if (target === "loading")    return "qrc:/qml/pages/LoadingPage.qml"
+            else if (target === "boot")       return "qrc:/qml/pages/BootSplashPage.qml"
             else if (target === "ingame")     return "qrc:/qml/pages/GameMainPage.qml"
             else if (target === "transfers")  return "qrc:/qml/pages/TransfersPage.qml"
             else                              return "qrc:/qml/pages/MainMenuPage.qml"
@@ -129,7 +130,10 @@ ApplicationWindow {
         id: stack
         anchors.fill: parent
         anchors.margins: 24
-        initialItem: "qrc:/qml/pages/MainMenuPage.qml"
+        // Boot the game with the Volchay Games -> Counter-Strike Manager
+        // cinematic splash. The splash itself calls nav.replace("home")
+        // once the intro finishes, dropping the player on the main menu.
+        initialItem: "qrc:/qml/pages/BootSplashPage.qml"
         // Pass nav as a property on initial item too.
         Component.onCompleted: if (currentItem) currentItem.nav = nav
 

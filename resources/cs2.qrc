@@ -11,6 +11,7 @@
         <file alias="pages/SettingsPage.qml">../qml/pages/SettingsPage.qml</file>
         <file alias="pages/LoadGamePage.qml">../qml/pages/LoadGamePage.qml</file>
         <file alias="pages/LoadingPage.qml">../qml/pages/LoadingPage.qml</file>
+        <file alias="pages/BootSplashPage.qml">../qml/pages/BootSplashPage.qml</file>
         <file alias="pages/NewGameChoicePage.qml">../qml/pages/NewGameChoicePage.qml</file>
         <file alias="pages/CreateTeamPage.qml">../qml/pages/CreateTeamPage.qml</file>
         <file alias="pages/ChooseTeamPage.qml">../qml/pages/ChooseTeamPage.qml</file>
@@ -43,6 +44,7 @@
         <file alias="logos/default_dragon.svg">logos/default_dragon.svg</file>
         <file alias="logos/default_eagle.svg">logos/default_eagle.svg</file>
         <file alias="logos/default_shield.svg">logos/default_shield.svg</file>
+        <file alias="logos/volchay_games.svg">logos/volchay_games.svg</file>
         <file alias="icons/app_icon.png">icons/app_icon.png</file>
         <file alias="icons/app_icon.svg">icons/app_icon.svg</file>
     </qresource>
