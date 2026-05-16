@@ -133,9 +133,28 @@ QStringList GameController::availableLogos() const
     };
 }
 
+QStringList GameController::availableMusicTracks() const
+{
+    return {
+        QStringLiteral("track_1"),
+        QStringLiteral("track_2"),
+        QStringLiteral("track_3"),
+        QStringLiteral("theme_loop")
+    };
+}
+
 QString GameController::musicSource() const
 {
-    return QStringLiteral("qrc:/cs2/audio/theme_loop.wav");
+    return QStringLiteral("qrc:/cs2/audio/") + m_musicTrack + QStringLiteral(".wav");
+}
+
+void GameController::setMusicTrack(const QString &v)
+{
+    if (m_musicTrack == v) return;
+    m_musicTrack = v;
+    persistSettings();
+    emit musicTrackChanged();
+    emit musicSourceChanged();
 }
 
 void GameController::setBackground(const QString &v)
@@ -187,9 +206,15 @@ void GameController::loadSettings()
     }
     m_musicVolume = s.value(QStringLiteral("musicVolume"), m_musicVolume).toDouble();
     m_musicEnabled = s.value(QStringLiteral("musicEnabled"), m_musicEnabled).toBool();
+    m_musicTrack = s.value(QStringLiteral("musicTrack"), m_musicTrack).toString();
+    if (!availableMusicTracks().contains(m_musicTrack)) {
+        m_musicTrack = QStringLiteral("track_1");
+    }
     emit backgroundChanged();
     emit musicVolumeChanged();
     emit musicEnabledChanged();
+    emit musicTrackChanged();
+    emit musicSourceChanged();
 }
 
 void GameController::persistSettings()
@@ -198,6 +223,7 @@ void GameController::persistSettings()
     s.setValue(QStringLiteral("background"), m_background);
     s.setValue(QStringLiteral("musicVolume"), m_musicVolume);
     s.setValue(QStringLiteral("musicEnabled"), m_musicEnabled);
+    s.setValue(QStringLiteral("musicTrack"), m_musicTrack);
 }
 
 QString GameController::saveDir() const

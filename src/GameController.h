@@ -46,11 +46,13 @@ class GameController : public QObject
 
     // Settings — persisted globally (not per slot).
     Q_PROPERTY(QString background READ background WRITE setBackground NOTIFY backgroundChanged)
+    Q_PROPERTY(QString musicTrack READ musicTrack WRITE setMusicTrack NOTIFY musicTrackChanged)
+    Q_PROPERTY(QStringList availableMusicTracks READ availableMusicTracks CONSTANT)
     Q_PROPERTY(QStringList availableBackgrounds READ availableBackgrounds CONSTANT)
     Q_PROPERTY(QStringList availableLogos READ availableLogos CONSTANT)
     Q_PROPERTY(double musicVolume READ musicVolume WRITE setMusicVolume NOTIFY musicVolumeChanged)
     Q_PROPERTY(bool musicEnabled READ musicEnabled WRITE setMusicEnabled NOTIFY musicEnabledChanged)
-    Q_PROPERTY(QString musicSource READ musicSource CONSTANT)
+    Q_PROPERTY(QString musicSource READ musicSource NOTIFY musicSourceChanged)
 
 public:
     explicit GameController(QObject *parent = nullptr);
@@ -85,7 +87,10 @@ public:
 
     QString background() const { return m_background; }
     void setBackground(const QString &v);
+    QString musicTrack() const { return m_musicTrack; }
+    void setMusicTrack(const QString &v);
     QStringList availableBackgrounds() const;
+    QStringList availableMusicTracks() const;
     QStringList availableLogos() const;
     double musicVolume() const { return m_musicVolume; }
     void setMusicVolume(double v);
@@ -124,6 +129,8 @@ signals:
     void trophiesChanged();
     void currentWeekChanged();
     void backgroundChanged();
+    void musicTrackChanged();
+    void musicSourceChanged();
     void musicVolumeChanged();
     void musicEnabledChanged();
     void slotsChanged();
@@ -160,6 +167,7 @@ private:
     int m_currentWeek = 1;
 
     QString m_background = QStringLiteral("mirage_night");
+    QString m_musicTrack = QStringLiteral("track_1");
     double m_musicVolume = 0.4;
     bool m_musicEnabled = true;
 };

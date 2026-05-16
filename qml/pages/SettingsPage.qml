@@ -96,12 +96,12 @@ Item {
 
         HudCard {
             Layout.fillWidth: true
-            Layout.preferredHeight: 160
+            Layout.preferredHeight: 200
 
             ColumnLayout {
                 anchors.fill: parent
                 anchors.margins: 22
-                spacing: 14
+                spacing: 18
 
                 Text {
                     text: "МУЗЫКА"
@@ -114,10 +114,43 @@ Item {
 
                 RowLayout {
                     Layout.fillWidth: true
+                    spacing: 12
+                    Repeater {
+                        model: game.availableMusicTracks
+                        Rectangle {
+                            Layout.preferredWidth: 120
+                            Layout.preferredHeight: 40
+                            radius: 8
+                            color: game.musicTrack === modelData ? "#0a2030" : "#050a10"
+                            border.color: game.musicTrack === modelData ? "#3fdcff" : "#1a2a3a"
+                            border.width: 1.5
+                            opacity: game.musicEnabled ? 1.0 : 0.4
+                            enabled: game.musicEnabled
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: modelData === "theme_loop" ? "DEFAULT" : modelData.toUpperCase().replace("_", " ")
+                                color: game.musicTrack === modelData ? "#3fdcff" : "#7aa8c8"
+                                font.family: "Inter, Segoe UI, sans-serif"
+                                font.pixelSize: 11
+                                font.weight: Font.Bold
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: game.musicTrack = modelData
+                            }
+                        }
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
                     spacing: 24
 
                     Rectangle {
-                        Layout.preferredWidth: 160
+                        Layout.preferredWidth: 100
                         Layout.preferredHeight: 36
                         radius: 8
                         color: game.musicEnabled ? "#0a2030" : "#1f0a0a"
@@ -128,9 +161,8 @@ Item {
                             text: game.musicEnabled ? "ВКЛ" : "ВЫКЛ"
                             color: game.musicEnabled ? "#3fdcff" : "#ff7a7a"
                             font.family: "Inter, Segoe UI, sans-serif"
-                            font.pixelSize: 13
+                            font.pixelSize: 11
                             font.weight: Font.Bold
-                            font.letterSpacing: 2
                         }
                         MouseArea {
                             anchors.fill: parent
@@ -138,6 +170,7 @@ Item {
                             onClicked: game.musicEnabled = !game.musicEnabled
                         }
                     }
+
 
                     Text {
                         text: "Громкость"
