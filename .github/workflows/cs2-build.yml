@@ -84,6 +84,9 @@ jobs:
           Copy-Item build/cs2-manager.exe dist/
           # Bring in Qt DLLs, QML modules, and translations.
           windeployqt --qmldir qml --release dist/cs2-manager.exe
+          # WAV music tracks live next to the .exe (not embedded in QRC) to
+          # avoid the MSVC C1060 heap error when generating qrc_cs2.cpp.
+          Copy-Item -Path resources/audio -Destination dist/audio -Recurse
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

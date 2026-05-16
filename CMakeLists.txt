@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CS2Manager VERSION 0.2.0 LANGUAGES CXX)
+project(CS2Manager VERSION 0.2.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -77,3 +77,17 @@ install(TARGETS CS2Manager
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION bin
 )
+
+# Copy the audio folder next to the .exe after every build so the game can
+# play music without having those large WAV files embedded in the resource
+# system (embedding 100 MB into qrc_cs2.cpp blows up MSVC with C1060).
+set(AUDIO_SRC_DIR "${CMAKE_SOURCE_DIR}/resources/audio")
+if(EXISTS "${AUDIO_SRC_DIR}")
+    add_custom_command(
+        TARGET CS2Manager POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${AUDIO_SRC_DIR}"
+            "$<TARGET_FILE_DIR:CS2Manager>/audio"
+        COMMENT "Copying audio tracks next to CS2Manager.exe"
+    )
+endif()

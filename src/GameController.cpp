@@ -26,8 +26,10 @@
 #include "RosterModel.h"
 #include "FreeAgentsModel.h"
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -35,6 +37,7 @@
 #include <QRandomGenerator>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QUrl>
 #include <QVariantList>
 
 namespace {
@@ -145,7 +148,31 @@ QStringList GameController::availableMusicTracks() const
 
 QString GameController::musicSource() const
 {
-    return QStringLiteral("qrc:/cs2/audio/") + m_musicTrack + QStringLiteral(".wav");
+    // Audio files live next to the executable, in an `audio/` directory.
+    // We intentionally do NOT bake them into the Qt resource system because
+    // multi-MB WAV files cause the MSVC C++ compiler to run out of heap
+    // when generating qrc_cs2.cpp (fatal error C1060). Loading from disk also
+    // shrinks the .exe dramatically and lets users swap their own tracks.
+    const QString fileName = m_musicTrack + QStringLiteral(".wav");
+    const QString appDirPath = QCoreApplication::applicationDirPath()
+                               + QStringLiteral("/audio/") + fileName;
+    if (QFileInfo::exists(appDirPath)) {
+        return QUrl::fromLocalFile(appDirPath).toString();
+    }
+    // Dev/IDE fallback: look in the source tree's resources/audio so the
+    // game still plays music when run from the build directory before
+    // windeployqt copies the audio folder next to the .exe.
+    const QStringList devCandidates = {
+        QCoreApplication::applicationDirPath() + QStringLiteral("/../resources/audio/") + fileName,
+        QCoreApplication::applicationDirPath() + QStringLiteral("/../../resources/audio/") + fileName,
+        QCoreApplication::applicationDirPath() + QStringLiteral("/../../../resources/audio/") + fileName,
+    };
+    for (const QString &p : devCandidates) {
+        if (QFileInfo::exists(p)) {
+            return QUrl::fromLocalFile(QFileInfo(p).absoluteFilePath()).toString();
+        }
+    }
+    return QUrl::fromLocalFile(appDirPath).toString();
 }
 
 void GameController::setMusicTrack(const QString &v)

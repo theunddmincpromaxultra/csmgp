@@ -45,9 +45,10 @@ ApplicationWindow {
 
     // -- Music ----------------------------------------------------------------
     //
-    // QtMultimedia MediaPlayer with AudioOutput. The audio file is bundled in
-    // the qrc as a loop-ready WAV; we restart it on EndOfMedia so it plays
-    // forever.
+    // QtMultimedia MediaPlayer with AudioOutput. WAV tracks live next to the
+    // .exe (in an `audio/` directory) rather than inside the qrc, because
+    // multi-MB WAVs blow up the MSVC C++ compiler (fatal error C1060) when
+    // generating qrc_cs2.cpp. game.musicSource returns a file:// URL.
     MediaPlayer {
         id: music
         source: game.musicSource

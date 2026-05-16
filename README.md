@@ -284,6 +284,34 @@ csd/
    изменений в workflow — артефакт `cs2-manager-windows` всё так же
    содержит `cs2-manager.exe` с встроенной иконкой.
 
+### v0.2.2 — фикс сборки MSVC при больших WAV-треках (16 мая 2026)
+
+Пользовательские WAV-треки (по 30+ МБ каждый) при сборке через MSVC
+вызывали `fatal error C1060: compiler is out of heap space` —
+сгенерированный `qrc_cs2.cpp` со встроенным бинарным содержимым WAV
+превышал лимит кучи компилятора. Это ломало и локальный билд в Qt
+Creator, и `windows-build` CI.
+
+Решение — **вынести аудио из Qt-ресурсов на файловую систему**:
+
+1. `resources/cs2.qrc` — удалены 4 строки с `audio/*.wav` (они больше
+   не «вшиваются» в .exe).
+2. `src/GameController.cpp::musicSource()` — теперь возвращает
+   `file://`-URL: сначала проверяет `applicationDirPath()/audio/`
+   (рядом с .exe), затем три dev-fallback пути в `resources/audio/`
+   (для запуска из IDE без копирования).
+3. `CMakeLists.txt` — `add_custom_command(POST_BUILD)` копирует
+   `resources/audio/` рядом с собранным `cs2-manager.exe`.
+4. `.github/workflows/cs2-build.yml` — `Stage deploy folder`
+   дополнительно копирует `resources/audio/` в `dist/audio/`, чтобы
+   артефакт `cs2-manager-windows` сразу содержал треки.
+5. `qml/Main.qml` — обновлён комментарий рядом с `MediaPlayer`,
+   объясняющий, что источник — `file://` URL, а не qrc.
+
+Размер `cs2-manager.exe` упал примерно со 100+ МБ до ~5–10 МБ. Треки
+лежат рядом с .exe в подпапке `audio/`, что также позволяет
+пользователю подменять свою музыку без пересборки игры.
+
 ---
 
 ## Что добавить дальше (правило #3)
