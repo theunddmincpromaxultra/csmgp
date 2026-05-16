@@ -17,6 +17,7 @@
 #include <QStringList>
 #include <QDateTime>
 #include <QVariantMap>
+#include <QVariantList>
 
 class TeamModel;
 class SaveSlotModel;
@@ -33,6 +34,28 @@ class GameController : public QObject
     Q_PROPERTY(QString teamLogo READ teamLogo WRITE setTeamLogo NOTIFY teamLogoChanged)
     Q_PROPERTY(QString teamTag READ teamTag WRITE setTeamTag NOTIFY teamTagChanged)
     Q_PROPERTY(bool isCustomTeam READ isCustomTeam WRITE setIsCustomTeam NOTIFY isCustomTeamChanged)
+
+    // Detailed manager profile — set by the dedicated "Select Manager" page.
+    // managerName above is kept for backwards compat with old save slots /
+    // existing HUDs; it's automatically derived from first + last name.
+    Q_PROPERTY(QString managerNick READ managerNick NOTIFY managerProfileChanged)
+    Q_PROPERTY(QString managerFirstName READ managerFirstName NOTIFY managerProfileChanged)
+    Q_PROPERTY(QString managerLastName READ managerLastName NOTIFY managerProfileChanged)
+    Q_PROPERTY(QString managerGender READ managerGender NOTIFY managerProfileChanged)
+    Q_PROPERTY(QString managerCountry READ managerCountry NOTIFY managerProfileChanged)
+    Q_PROPERTY(int managerBirthDay READ managerBirthDay NOTIFY managerProfileChanged)
+    Q_PROPERTY(int managerBirthMonth READ managerBirthMonth NOTIFY managerProfileChanged)
+    Q_PROPERTY(int managerBirthYear READ managerBirthYear NOTIFY managerProfileChanged)
+    Q_PROPERTY(QString managerAvatar READ managerAvatar NOTIFY managerProfileChanged)
+    // 6 signed slider values in the order defined by managerSkillLabels.
+    // Each value is in [-skillMax, +skillMax]; negative biases the left
+    // trait, positive biases the right trait.
+    Q_PROPERTY(QVariantList managerSkills READ managerSkills NOTIFY managerProfileChanged)
+    Q_PROPERTY(QVariantList managerSkillLabels READ managerSkillLabels CONSTANT)
+    Q_PROPERTY(int skillBudget READ skillBudget CONSTANT)
+    Q_PROPERTY(int skillMax READ skillMax CONSTANT)
+    Q_PROPERTY(QStringList availableCountries READ availableCountries CONSTANT)
+    Q_PROPERTY(QStringList availableManagerAvatars READ availableManagerAvatars CONSTANT)
 
     // Career stats accumulated as the user plays. Even at 0 these are shown
     // on the in-game HUD so the user can see what's tracked.
@@ -98,6 +121,23 @@ public:
     void setMusicEnabled(bool v);
     QString musicSource() const;
 
+    // -- Manager profile (configured on the Select Manager page) ------------
+    QString managerNick() const { return m_managerNick; }
+    QString managerFirstName() const { return m_managerFirstName; }
+    QString managerLastName() const { return m_managerLastName; }
+    QString managerGender() const { return m_managerGender; }
+    QString managerCountry() const { return m_managerCountry; }
+    int managerBirthDay() const { return m_managerBirthDay; }
+    int managerBirthMonth() const { return m_managerBirthMonth; }
+    int managerBirthYear() const { return m_managerBirthYear; }
+    QString managerAvatar() const { return m_managerAvatar; }
+    QVariantList managerSkills() const;
+    QVariantList managerSkillLabels() const;
+    int skillBudget() const { return kSkillBudget; }
+    int skillMax() const { return kSkillMax; }
+    QStringList availableCountries() const;
+    QStringList availableManagerAvatars() const;
+
 public slots:
     // Career lifecycle — called from QML.
     void startCustomCareer(const QString &teamName, const QString &teamTag,
@@ -108,6 +148,19 @@ public slots:
     bool deleteSlot(int slotIndex);
     void resetToMainMenu();
 
+    // Store the full manager profile selected on the Select Manager page.
+    // `skills` must be a list of 6 ints (clamped to [-skillMax, +skillMax]).
+    void applyManagerProfile(const QString &nick,
+                             const QString &firstName,
+                             const QString &lastName,
+                             const QString &gender,
+                             const QString &country,
+                             int birthDay,
+                             int birthMonth,
+                             int birthYear,
+                             const QString &avatar,
+                             const QVariantList &skills);
+
     // Roster operations called from the Transfers page.
     bool signPlayer(int freeAgentIndex);
     bool releasePlayer(int rosterIndex);
@@ -117,6 +170,7 @@ public slots:
 
 signals:
     void managerNameChanged();
+    void managerProfileChanged();
     void teamNameChanged();
     void teamLogoChanged();
     void teamTagChanged();
@@ -170,4 +224,22 @@ private:
     QString m_musicTrack = QStringLiteral("track_1");
     double m_musicVolume = 0.4;
     bool m_musicEnabled = true;
+
+    // Manager profile defaults are deliberately "blank" so the Select
+    // Manager page presents an empty canvas. Birth date defaults to a
+    // sensible adult DOB so the spinner cells aren't blank either.
+    QString m_managerNick;
+    QString m_managerFirstName;
+    QString m_managerLastName;
+    QString m_managerGender = QStringLiteral("M");
+    QString m_managerCountry;
+    int m_managerBirthDay = 1;
+    int m_managerBirthMonth = 1;
+    int m_managerBirthYear = 1995;
+    QString m_managerAvatar;
+    // Six signed slider values. Order matches managerSkillLabels().
+    int m_managerSkills[6] = {0, 0, 0, 0, 0, 0};
+
+    static constexpr int kSkillBudget = 60;  // total absolute points across 6 sliders
+    static constexpr int kSkillMax = 20;     // per-slider hard cap
 };

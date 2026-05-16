@@ -27,6 +27,7 @@
 #include "FreeAgentsModel.h"
 
 #include <QCoreApplication>
+#include <QDate>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -34,6 +35,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QPair>
 #include <QRandomGenerator>
 #include <QSettings>
 #include <QStandardPaths>
@@ -142,6 +144,111 @@ QStringList GameController::availableMusicTracks() const
         QStringLiteral("track_1"),
         QStringLiteral("track_2"),
         QStringLiteral("track_3")
+    };
+}
+
+QVariantList GameController::managerSkills() const
+{
+    QVariantList out;
+    out.reserve(6);
+    for (int v : m_managerSkills) {
+        out.append(v);
+    }
+    return out;
+}
+
+QVariantList GameController::managerSkillLabels() const
+{
+    // Each entry pairs the negative-side label with the positive-side label.
+    // The order here drives the slider order in the Select Manager page,
+    // the order of `managerSkills`, and the persisted save format.
+    static const QList<QPair<QString, QString>> kLabels = {
+        { QStringLiteral("Коммуникация"),    QStringLiteral("Фин. грамотность") },
+        { QStringLiteral("Продуктивность"),  QStringLiteral("Стрессоустойчивость") },
+        { QStringLiteral("Делегирование"),   QStringLiteral("Публичный имидж") },
+        { QStringLiteral("Лидерство"),       QStringLiteral("Видение") },
+        { QStringLiteral("Мораль"),          QStringLiteral("Лояльность") },
+        { QStringLiteral("Конфликтность"),   QStringLiteral("Иммунитет") }
+    };
+    QVariantList out;
+    out.reserve(kLabels.size());
+    for (const auto &pair : kLabels) {
+        QVariantMap m;
+        m[QStringLiteral("left")] = pair.first;
+        m[QStringLiteral("right")] = pair.second;
+        out.append(m);
+    }
+    return out;
+}
+
+QStringList GameController::availableCountries() const
+{
+    // Curated list of countries that ship with CS2 in their HLTV roster
+    // pages plus a few extras so the Select Manager page is varied.
+    return {
+        QStringLiteral("Россия"),
+        QStringLiteral("Украина"),
+        QStringLiteral("Беларусь"),
+        QStringLiteral("Казахстан"),
+        QStringLiteral("Польша"),
+        QStringLiteral("Германия"),
+        QStringLiteral("Франция"),
+        QStringLiteral("Великобритания"),
+        QStringLiteral("Испания"),
+        QStringLiteral("Италия"),
+        QStringLiteral("Нидерланды"),
+        QStringLiteral("Швеция"),
+        QStringLiteral("Норвегия"),
+        QStringLiteral("Дания"),
+        QStringLiteral("Финляндия"),
+        QStringLiteral("Чехия"),
+        QStringLiteral("Словакия"),
+        QStringLiteral("Болгария"),
+        QStringLiteral("Турция"),
+        QStringLiteral("Греция"),
+        QStringLiteral("Португалия"),
+        QStringLiteral("Швейцария"),
+        QStringLiteral("Австрия"),
+        QStringLiteral("Венгрия"),
+        QStringLiteral("Румыния"),
+        QStringLiteral("Сербия"),
+        QStringLiteral("Латвия"),
+        QStringLiteral("Литва"),
+        QStringLiteral("Эстония"),
+        QStringLiteral("США"),
+        QStringLiteral("Канада"),
+        QStringLiteral("Бразилия"),
+        QStringLiteral("Аргентина"),
+        QStringLiteral("Мексика"),
+        QStringLiteral("Чили"),
+        QStringLiteral("Австралия"),
+        QStringLiteral("Новая Зеландия"),
+        QStringLiteral("Япония"),
+        QStringLiteral("Южная Корея"),
+        QStringLiteral("Китай"),
+        QStringLiteral("Монголия"),
+        QStringLiteral("Индия"),
+        QStringLiteral("Индонезия"),
+        QStringLiteral("Сингапур"),
+        QStringLiteral("Таиланд"),
+        QStringLiteral("Вьетнам"),
+        QStringLiteral("ОАЭ"),
+        QStringLiteral("Израиль"),
+        QStringLiteral("ЮАР"),
+        QStringLiteral("Гренада")
+    };
+}
+
+QStringList GameController::availableManagerAvatars() const
+{
+    // Bundled placeholder portraits — picked from a small set of stylised
+    // silhouettes so the Select Manager page has something to show before
+    // the user uploads a custom photo.
+    return {
+        QStringLiteral("qrc:/cs2/avatars/avatar_neon.svg"),
+        QStringLiteral("qrc:/cs2/avatars/avatar_strategist.svg"),
+        QStringLiteral("qrc:/cs2/avatars/avatar_field.svg"),
+        QStringLiteral("qrc:/cs2/avatars/avatar_analyst.svg")
     };
 }
 
@@ -268,7 +375,9 @@ QString GameController::slotFilePath(int slotIndex) const
 QVariantMap GameController::snapshotCareer() const
 {
     QVariantMap m;
-    m[QStringLiteral("version")] = 1;
+    // Bumped from 1 -> 2 when the manager-profile block was added. Older
+    // version-1 slots still load (the profile block is just absent).
+    m[QStringLiteral("version")] = 2;
     m[QStringLiteral("manager")] = m_managerName;
     m[QStringLiteral("team")] = m_teamName;
     m[QStringLiteral("tag")] = m_teamTag;
@@ -283,6 +392,21 @@ QVariantMap GameController::snapshotCareer() const
     m[QStringLiteral("week")] = m_currentWeek;
     m[QStringLiteral("roster")] = m_rosterModel->toVariantList();
     m[QStringLiteral("savedAt")] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
+
+    QVariantMap profile;
+    profile[QStringLiteral("nick")] = m_managerNick;
+    profile[QStringLiteral("firstName")] = m_managerFirstName;
+    profile[QStringLiteral("lastName")] = m_managerLastName;
+    profile[QStringLiteral("gender")] = m_managerGender;
+    profile[QStringLiteral("country")] = m_managerCountry;
+    profile[QStringLiteral("birthDay")] = m_managerBirthDay;
+    profile[QStringLiteral("birthMonth")] = m_managerBirthMonth;
+    profile[QStringLiteral("birthYear")] = m_managerBirthYear;
+    profile[QStringLiteral("avatar")] = m_managerAvatar;
+    QVariantList skills;
+    for (int v : m_managerSkills) skills.append(v);
+    profile[QStringLiteral("skills")] = skills;
+    m[QStringLiteral("managerProfile")] = profile;
     return m;
 }
 
@@ -306,6 +430,35 @@ void GameController::restoreCareer(const QVariantMap &m)
     emit trophiesChanged();
     emit currentWeekChanged();
     m_rosterModel->setFromVariantList(m.value(QStringLiteral("roster")).toList());
+
+    // Restore the extended manager profile from version-2 saves. Version-1
+    // slots simply don't have the block and we leave the in-memory profile
+    // as whatever the user configured before loading.
+    const auto profile = m.value(QStringLiteral("managerProfile")).toMap();
+    if (!profile.isEmpty()) {
+        m_managerNick = profile.value(QStringLiteral("nick")).toString();
+        m_managerFirstName = profile.value(QStringLiteral("firstName")).toString();
+        m_managerLastName = profile.value(QStringLiteral("lastName")).toString();
+        const QString g = profile.value(QStringLiteral("gender")).toString();
+        m_managerGender = (g == QStringLiteral("F")) ? QStringLiteral("F")
+                                                    : QStringLiteral("M");
+        m_managerCountry = profile.value(QStringLiteral("country")).toString();
+        const int bd = profile.value(QStringLiteral("birthDay"), 1).toInt();
+        const int bm = profile.value(QStringLiteral("birthMonth"), 1).toInt();
+        const int by = profile.value(QStringLiteral("birthYear"), 1995).toInt();
+        if (QDate(by, bm, bd).isValid()) {
+            m_managerBirthDay = bd;
+            m_managerBirthMonth = bm;
+            m_managerBirthYear = by;
+        }
+        m_managerAvatar = profile.value(QStringLiteral("avatar")).toString();
+        const auto skills = profile.value(QStringLiteral("skills")).toList();
+        for (int i = 0; i < 6; ++i) {
+            int v = (i < skills.size()) ? skills.at(i).toInt() : 0;
+            m_managerSkills[i] = qBound(-kSkillMax, v, kSkillMax);
+        }
+        emit managerProfileChanged();
+    }
 }
 
 void GameController::rescanSlots()
@@ -357,7 +510,12 @@ void GameController::startCustomCareer(const QString &teamName, const QString &t
     setTeamName(teamName);
     setTeamTag(teamTag);
     setTeamLogo(logo);
-    setManagerName(managerName);
+    // If the dedicated Select Manager page has already populated the full
+    // profile, prefer the formatted "FirstName LastName" — otherwise fall
+    // back to whatever the caller supplied so the legacy text input still
+    // works.
+    const QString fullName = (m_managerFirstName + QStringLiteral(" ") + m_managerLastName).trimmed();
+    setManagerName(fullName.isEmpty() ? managerName : fullName);
     setBudget(1000000);
     setReputation(35);   // custom teams start with low reputation
     m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
@@ -462,6 +620,59 @@ void GameController::resetToMainMenu()
     emit trophiesChanged();
     emit currentWeekChanged();
     m_rosterModel->clear();
+    // Clear the manager profile so the Select Manager page presents a fresh
+    // canvas when the user starts another new game.
+    m_managerNick.clear();
+    m_managerFirstName.clear();
+    m_managerLastName.clear();
+    m_managerGender = QStringLiteral("M");
+    m_managerCountry.clear();
+    m_managerBirthDay = 1;
+    m_managerBirthMonth = 1;
+    m_managerBirthYear = 1995;
+    m_managerAvatar.clear();
+    for (int &v : m_managerSkills) v = 0;
+    emit managerProfileChanged();
+}
+
+void GameController::applyManagerProfile(const QString &nick,
+                                         const QString &firstName,
+                                         const QString &lastName,
+                                         const QString &gender,
+                                         const QString &country,
+                                         int birthDay,
+                                         int birthMonth,
+                                         int birthYear,
+                                         const QString &avatar,
+                                         const QVariantList &skills)
+{
+    m_managerNick = nick.trimmed();
+    m_managerFirstName = firstName.trimmed();
+    m_managerLastName = lastName.trimmed();
+    m_managerGender = (gender == QStringLiteral("F")) ? QStringLiteral("F")
+                                                      : QStringLiteral("M");
+    m_managerCountry = country;
+    // QDate validates day/month/year together — fall back to the existing
+    // value if the caller hands us something nonsensical.
+    if (QDate(birthYear, birthMonth, birthDay).isValid()) {
+        m_managerBirthDay = birthDay;
+        m_managerBirthMonth = birthMonth;
+        m_managerBirthYear = birthYear;
+    }
+    m_managerAvatar = avatar;
+    for (int i = 0; i < 6; ++i) {
+        int v = (i < skills.size()) ? skills.at(i).toInt() : 0;
+        m_managerSkills[i] = qBound(-kSkillMax, v, kSkillMax);
+    }
+    // Keep the legacy `managerName` in sync so existing HUDs (top bar of
+    // the in-game hub, save slot cards) continue to show a sensible value.
+    const QString fullName = (m_managerFirstName + QStringLiteral(" ") + m_managerLastName).trimmed();
+    if (!fullName.isEmpty()) {
+        setManagerName(fullName);
+    } else if (!m_managerNick.isEmpty()) {
+        setManagerName(m_managerNick);
+    }
+    emit managerProfileChanged();
 }
 
 bool GameController::signPlayer(int freeAgentIndex)

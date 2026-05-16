@@ -11,6 +11,15 @@ Item {
     property var nav
     property int selectedTeamIndex: -1
 
+    // Mirrors the helper on CreateTeamPage so both team-setup pages render
+    // the same read-only manager summary card.
+    readonly property string profileDisplayName: {
+        var full = (game.managerFirstName + " " + game.managerLastName).trim()
+        if (full.length > 0) return full
+        if (game.managerNick.length > 0) return game.managerNick
+        return game.managerName
+    }
+
     ColumnLayout {
         anchors.fill: parent
         spacing: 12
@@ -22,7 +31,7 @@ Item {
             onBackClicked: nav.back()
         }
 
-        // -- Roster + manager-name strip pinned to the top right ---------------
+        // -- Selected-team summary + manager profile preview + CTA --------
         HudCard {
             Layout.fillWidth: true
             Layout.preferredHeight: 80
@@ -42,26 +51,77 @@ Item {
                     Layout.fillWidth: true
                 }
 
-                Text { text: "МЕНЕДЖЕР:"; color: "#7aa8c8"; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 2 }
-                TextField {
-                    id: managerField
-                    Layout.preferredWidth: 220
-                    placeholderText: "Твоё имя"
-                    font.pixelSize: 14
-                    background: Rectangle {
-                        color: "#0a1828"
-                        border.color: managerField.activeFocus ? "#3fdcff" : Qt.rgba(0.25, 0.45, 0.65, 0.5)
-                        border.width: 1
-                        radius: 8
+                // -- Compact manager profile card with "Изменить" shortcut.
+                Rectangle {
+                    Layout.preferredHeight: 50
+                    Layout.preferredWidth: 280
+                    radius: 8
+                    color: "#0a1828"
+                    border.color: Qt.rgba(0.25, 0.45, 0.65, 0.5)
+                    border.width: 1
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.margins: 8
+                        spacing: 10
+                        Rectangle {
+                            Layout.preferredWidth: 34
+                            Layout.preferredHeight: 34
+                            radius: 17
+                            color: "#04060a"
+                            border.color: "#3fdcff"
+                            border.width: 1.2
+                            Image {
+                                anchors.fill: parent
+                                anchors.margins: 3
+                                source: game.managerAvatar
+                                visible: source.toString().length > 0
+                                fillMode: Image.PreserveAspectCrop
+                                smooth: true
+                            }
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 0
+                            Text {
+                                text: page.profileDisplayName.length > 0
+                                      ? page.profileDisplayName
+                                      : "Менеджер не выбран"
+                                color: "#f1fbff"
+                                font.pixelSize: 13
+                                font.weight: Font.Bold
+                                elide: Text.ElideRight
+                                Layout.fillWidth: true
+                            }
+                            Text {
+                                text: (game.managerNick.length > 0
+                                       ? "@" + game.managerNick
+                                       : "—")
+                                color: "#7aa8c8"
+                                font.pixelSize: 10
+                                font.weight: Font.Medium
+                            }
+                        }
+                        NeonButton {
+                            text: "ИЗМЕНИТЬ"
+                            ghost: true
+                            onClicked: nav.back()
+                        }
                     }
-                    color: "#f1fbff"
                 }
+
                 NeonButton {
                     text: "ГОТОВО"
-                    enabled: page.selectedTeamIndex >= 0 && managerField.text.trim().length > 0
+                    enabled: page.selectedTeamIndex >= 0
                     enabledLook: enabled
                     onClicked: {
-                        game.startExistingCareer(page.selectedTeamIndex, managerField.text.trim())
+                        // Manager name is sourced from the configured
+                        // profile that the previous page wrote into the
+                        // controller. The fallback covers slots that load
+                        // a legacy save without the profile block.
+                        var name = page.profileDisplayName.length > 0
+                                   ? page.profileDisplayName
+                                   : "Manager"
+                        game.startExistingCareer(page.selectedTeamIndex, name)
                         // Cinematic transition into the HQ.
                         nav.go("loading")
                     }

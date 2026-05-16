@@ -101,7 +101,9 @@ ApplicationWindow {
     QtObject {
         id: nav
         // `extraProps` is merged into the QML push so callers can configure
-        // the destination page (e.g. nav.go("loading", { nextTarget: "home" })).
+        // the destination page (e.g. NewGameChoicePage tells the Select Manager
+        // page where to go after «Выбрать менеджера» by setting
+        // { nextTarget: "create" } here).
         function go(target, extraProps) { _push(target, extraProps) }
         function back() { if (stack.depth > 1) stack.pop() }
         function home() { while (stack.depth > 1) stack.pop() }
@@ -114,6 +116,7 @@ ApplicationWindow {
             if      (target === "settings")   return "qrc:/qml/pages/SettingsPage.qml"
             else if (target === "load")       return "qrc:/qml/pages/LoadGamePage.qml"
             else if (target === "newgame")    return "qrc:/qml/pages/NewGameChoicePage.qml"
+            else if (target === "manager")    return "qrc:/qml/pages/ManagerSetupPage.qml"
             else if (target === "create")     return "qrc:/qml/pages/CreateTeamPage.qml"
             else if (target === "choose")     return "qrc:/qml/pages/ChooseTeamPage.qml"
             else if (target === "loading")    return "qrc:/qml/pages/LoadingPage.qml"

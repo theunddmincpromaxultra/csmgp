@@ -91,14 +91,18 @@ Item {
                         NeonButton {
                             Layout.alignment: Qt.AlignRight
                             text: "ПЕРЕЙТИ  →"
-                            onClicked: nav.go(modelData.target)
+                            // Both branches funnel through the Select Manager
+                            // page first; the chosen branch is remembered as
+                            // `nextTarget` so the manager CTA can continue
+                            // into create-team or choose-team afterwards.
+                            onClicked: nav.go("manager", { nextTarget: modelData.target })
                         }
                     }
 
                     MouseArea {
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: nav.go(modelData.target)
+                        onClicked: nav.go("manager", { nextTarget: modelData.target })
                         z: -1
                     }
                 }

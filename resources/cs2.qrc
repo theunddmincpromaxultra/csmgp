@@ -7,12 +7,14 @@
         <file alias="components/StatBar.qml">../qml/components/StatBar.qml</file>
         <file alias="components/ScanlineOverlay.qml">../qml/components/ScanlineOverlay.qml</file>
         <file alias="components/HudHeader.qml">../qml/components/HudHeader.qml</file>
+        <file alias="components/TraitSlider.qml">../qml/components/TraitSlider.qml</file>
         <file alias="pages/MainMenuPage.qml">../qml/pages/MainMenuPage.qml</file>
         <file alias="pages/SettingsPage.qml">../qml/pages/SettingsPage.qml</file>
         <file alias="pages/LoadGamePage.qml">../qml/pages/LoadGamePage.qml</file>
         <file alias="pages/LoadingPage.qml">../qml/pages/LoadingPage.qml</file>
         <file alias="pages/BootSplashPage.qml">../qml/pages/BootSplashPage.qml</file>
         <file alias="pages/NewGameChoicePage.qml">../qml/pages/NewGameChoicePage.qml</file>
+        <file alias="pages/ManagerSetupPage.qml">../qml/pages/ManagerSetupPage.qml</file>
         <file alias="pages/CreateTeamPage.qml">../qml/pages/CreateTeamPage.qml</file>
         <file alias="pages/ChooseTeamPage.qml">../qml/pages/ChooseTeamPage.qml</file>
         <file alias="pages/GameMainPage.qml">../qml/pages/GameMainPage.qml</file>
