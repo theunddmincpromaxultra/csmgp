@@ -111,11 +111,11 @@ void GameController::setReputation(int v)
 QStringList GameController::availableBackgrounds() const
 {
     return {
-        QStringLiteral("burning_city"),
-        QStringLiteral("thunder_peaks"),
-        QStringLiteral("cosmic_dawn"),
-        QStringLiteral("frozen_wastes"),
-        QStringLiteral("volcanic_sky")
+        QStringLiteral("mirage_night"),
+        QStringLiteral("neon_tech"),
+        QStringLiteral("anarchy_ak"),
+        QStringLiteral("golden_operative"),
+        QStringLiteral("cs_clash")
     };
 }
 
@@ -170,11 +170,17 @@ void GameController::loadSettings()
     // Migrate legacy CS2-map background keys (v0.1.0 -> v0.2.x). Old saves and
     // QSettings may still reference these by string; remap to the new scenes.
     static const QHash<QString, QString> kLegacyBackgrounds {
-        { QStringLiteral("inferno"), QStringLiteral("burning_city") },
-        { QStringLiteral("mirage"),  QStringLiteral("cosmic_dawn") },
-        { QStringLiteral("dust2"),   QStringLiteral("volcanic_sky") },
-        { QStringLiteral("nuke"),    QStringLiteral("thunder_peaks") },
-        { QStringLiteral("anubis"),  QStringLiteral("frozen_wastes") },
+        { QStringLiteral("inferno"), QStringLiteral("mirage_night") },
+        { QStringLiteral("mirage"),  QStringLiteral("neon_tech") },
+        { QStringLiteral("dust2"),   QStringLiteral("anarchy_ak") },
+        { QStringLiteral("nuke"),    QStringLiteral("golden_operative") },
+        { QStringLiteral("anubis"),  QStringLiteral("cs_clash") },
+        // Also migrate the intermediate v0.2.1-dev keys if any were saved
+        { QStringLiteral("burning_city"),    QStringLiteral("mirage_night") },
+        { QStringLiteral("thunder_peaks"),   QStringLiteral("golden_operative") },
+        { QStringLiteral("cosmic_dawn"),     QStringLiteral("neon_tech") },
+        { QStringLiteral("frozen_wastes"),   QStringLiteral("cs_clash") },
+        { QStringLiteral("volcanic_sky"),    QStringLiteral("anarchy_ak") },
     };
     if (kLegacyBackgrounds.contains(m_background)) {
         m_background = kLegacyBackgrounds.value(m_background);

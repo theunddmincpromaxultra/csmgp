@@ -159,7 +159,7 @@ private:
     int m_trophies = 0;
     int m_currentWeek = 1;
 
-    QString m_background = QStringLiteral("burning_city");
+    QString m_background = QStringLiteral("mirage_night");
     double m_musicVolume = 0.4;
     bool m_musicEnabled = true;
 };
