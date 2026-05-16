@@ -62,7 +62,8 @@ Item {
                     enabledLook: enabled
                     onClicked: {
                         game.startExistingCareer(page.selectedTeamIndex, managerField.text.trim())
-                        nav.go("ingame")
+                        // Cinematic transition into the HQ.
+                        nav.go("loading")
                     }
                 }
             }

@@ -220,7 +220,9 @@ Item {
                                 width: 100; height: 32
                                 onClicked: {
                                     if (game.loadSlot(model.index)) {
-                                        nav.go("ingame")
+                                        // Same cinematic loading screen the
+                                        // New Game flow uses.
+                                        nav.go("loading")
                                     }
                                 }
                             }

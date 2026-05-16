@@ -103,18 +103,25 @@ ApplicationWindow {
         function go(target) { _push(target) }
         function back() { if (stack.depth > 1) stack.pop() }
         function home() { while (stack.depth > 1) stack.pop() }
+        // Atomically swap the top of the stack with another page. Used by
+        // LoadingPage so the user cannot press "back" inside the HQ and land
+        // on a stale loading screen.
+        function replace(target) { stack.replace(stack.currentItem, _urlFor(target), { nav: nav }) }
+
+        function _urlFor(target) {
+            if      (target === "settings")   return "qrc:/qml/pages/SettingsPage.qml"
+            else if (target === "load")       return "qrc:/qml/pages/LoadGamePage.qml"
+            else if (target === "newgame")    return "qrc:/qml/pages/NewGameChoicePage.qml"
+            else if (target === "create")     return "qrc:/qml/pages/CreateTeamPage.qml"
+            else if (target === "choose")     return "qrc:/qml/pages/ChooseTeamPage.qml"
+            else if (target === "loading")    return "qrc:/qml/pages/LoadingPage.qml"
+            else if (target === "ingame")     return "qrc:/qml/pages/GameMainPage.qml"
+            else if (target === "transfers")  return "qrc:/qml/pages/TransfersPage.qml"
+            else                              return "qrc:/qml/pages/MainMenuPage.qml"
+        }
 
         function _push(target) {
-            var url = ""
-            if      (target === "settings")   url = "qrc:/qml/pages/SettingsPage.qml"
-            else if (target === "load")       url = "qrc:/qml/pages/LoadGamePage.qml"
-            else if (target === "newgame")    url = "qrc:/qml/pages/NewGameChoicePage.qml"
-            else if (target === "create")     url = "qrc:/qml/pages/CreateTeamPage.qml"
-            else if (target === "choose")     url = "qrc:/qml/pages/ChooseTeamPage.qml"
-            else if (target === "ingame")     url = "qrc:/qml/pages/GameMainPage.qml"
-            else if (target === "transfers")  url = "qrc:/qml/pages/TransfersPage.qml"
-            else                              url = "qrc:/qml/pages/MainMenuPage.qml"
-            stack.push(url, { nav: nav })
+            stack.push(_urlFor(target), { nav: nav })
         }
     }
 
