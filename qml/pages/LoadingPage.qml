@@ -31,9 +31,41 @@ Item {
     // feeling stale.
     property int loadDurationMs: 2600
 
+    // Where to send the player when the bar fills. "ingame" replaces the
+    // current page with the HQ (default, used by New Career / Load Slot).
+    // "home" pops the stack back to the main menu — used when the player
+    // hits "В МЕНЮ" inside the HQ so we get the same cinematic
+    // transition leaving the career.
+    property string nextTarget: "ingame"
+
+    // When leaving the HQ for the main menu we need to clear the career
+    // state, but only AFTER the cinematic finishes so the team logo / name
+    // remain visible during the load bar.
+    property bool resetOnFinish: false
+
+    // Optional caller-controlled copy. When the HQ pushes this screen the
+    // career state hasn't been wiped yet, so it can pass overrides; but
+    // even if it didn't, we fall back to live `game` bindings below.
+    property string headline: "ПОДГОТАВЛИВАЕМ ШТАБ"
+    property string displayTeamName: ""
+    property string displayTeamTag: ""
+    property string displayManagerName: ""
+    property string displayTeamLogo: ""
+    property var loreLinesOverride: null
+
+    // 0.0 → 1.0, driven by the progress NumberAnimation below. Bar width
+    // and the % readout are bound to this so resizing the window mid-load
+    // never produces a negative or stale value.
+    property real progress: 0.0
+
+    readonly property string _resolvedTeamName: displayTeamName.length > 0 ? displayTeamName : game.teamName
+    readonly property string _resolvedTeamTag:  displayTeamTag.length  > 0 ? displayTeamTag  : game.teamTag
+    readonly property string _resolvedManager:  displayManagerName.length > 0 ? displayManagerName : game.managerName
+    readonly property string _resolvedLogo:     displayTeamLogo.length > 0 ? displayTeamLogo : game.teamLogo
+
     // CS2-flavoured loading lines. Cycled every ~650 ms so the user sees
     // 3–4 of them before the bar completes.
-    readonly property var loreLines: [
+    readonly property var _defaultLoreLines: [
         "Подписываем контракты с игроками...",
         "Калибруем сенсу на буткемпе...",
         "Открываем кейсы для боевого настроя...",
@@ -45,6 +77,9 @@ Item {
         "Считаем ADR за прошлый матч...",
         "Заряжаем мышки и наушники..."
     ]
+
+    readonly property var loreLines:
+        (loreLinesOverride && loreLinesOverride.length > 0) ? loreLinesOverride : _defaultLoreLines
 
     // Animated CS2 backdrop, same map the user is on.
     EpicBackground {
@@ -120,7 +155,7 @@ Item {
                 anchors.centerIn: parent
                 width: 120
                 height: 120
-                source: game.teamLogo
+                source: page._resolvedLogo
                 fillMode: Image.PreserveAspectFit
                 smooth: true
                 visible: status === Image.Ready
@@ -144,7 +179,7 @@ Item {
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: "ПОДГОТАВЛИВАЕМ ШТАБ"
+                text: page.headline
                 color: "#7aa8c8"
                 font.family: "Inter, Segoe UI, sans-serif"
                 font.pixelSize: 12
@@ -153,7 +188,7 @@ Item {
             }
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: game.teamName.length > 0 ? game.teamName.toUpperCase() : "CS2 MANAGER"
+                text: page._resolvedTeamName.length > 0 ? page._resolvedTeamName.toUpperCase() : "CS2 MANAGER"
                 color: "#f1fbff"
                 font.family: "Inter, Segoe UI, sans-serif"
                 font.pixelSize: 36
@@ -162,8 +197,8 @@ Item {
             }
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                visible: game.teamTag.length > 0
-                text: "[" + game.teamTag + "] · " + (game.managerName.length > 0 ? game.managerName : "—")
+                visible: page._resolvedTeamTag.length > 0
+                text: "[" + page._resolvedTeamTag + "] · " + (page._resolvedManager.length > 0 ? page._resolvedManager : "—")
                 color: "#3fdcff"
                 font.family: "Inter, Segoe UI, sans-serif"
                 font.pixelSize: 14
@@ -187,6 +222,11 @@ Item {
         }
 
         // Horizontal progress bar — fills from 0 to 1 over loadDurationMs.
+        // The bar width is bound to `page.progress` instead of being driven
+        // by an `on width` NumberAnimation, because the previous version
+        // sampled `barTrack.width` before Layout had resolved it (giving
+        // `to: -2` and a final readout of "-1%" — visible in the user's
+        // bug report).
         Rectangle {
             id: barTrack
             Layout.alignment: Qt.AlignHCenter
@@ -200,41 +240,53 @@ Item {
             Rectangle {
                 id: barFill
                 height: parent.height - 2
-                width: 0
+                width: Math.max(0, (barTrack.width - 2) * page.progress)
                 anchors.left: parent.left
                 anchors.leftMargin: 1
                 anchors.verticalCenter: parent.verticalCenter
                 radius: 3
                 color: "#3fdcff"
-                NumberAnimation on width {
-                    id: fillAnim
-                    from: 0
-                    to: barTrack.width - 2
-                    duration: page.loadDurationMs
-                    easing.type: Easing.InOutCubic
-                    running: true
-                    onFinished: {
-                        if (page.nav) {
-                            // Replace, not push: prevents "back" from the HQ
-                            // dropping the player onto a stale loading screen.
-                            page.nav.replace("ingame")
-                        }
-                    }
-                }
             }
         }
 
         // Numeric percentage to the right of the bar.
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: barTrack.width > 0
-                  ? Math.round((barFill.width / (barTrack.width - 2)) * 100) + "%"
-                  : "0%"
+            text: Math.round(page.progress * 100) + "%"
             color: "#7aa8c8"
             font.family: "Inter, Segoe UI, sans-serif"
             font.pixelSize: 11
             font.weight: Font.Bold
             font.letterSpacing: 2
+        }
+    }
+
+    // Drives the bar + percent readout, and dispatches navigation when done.
+    NumberAnimation {
+        id: fillAnim
+        target: page
+        property: "progress"
+        from: 0.0
+        to: 1.0
+        duration: page.loadDurationMs
+        easing.type: Easing.InOutCubic
+        running: true
+        onFinished: {
+            if (page.resetOnFinish) {
+                // Wipe the career state right before we leave — keeping it
+                // intact until now meant the player saw their real team
+                // identity during the cinematic exit.
+                game.resetToMainMenu()
+            }
+            if (page.nav) {
+                if (page.nextTarget === "home") {
+                    // Pop everything above the main menu so "back" doesn't
+                    // resurface the old career stack.
+                    page.nav.home()
+                } else {
+                    page.nav.replace(page.nextTarget)
+                }
+            }
         }
     }
 

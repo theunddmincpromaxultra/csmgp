@@ -100,7 +100,9 @@ ApplicationWindow {
     // animated feel. Pages call `nav.go("settings")` etc.
     QtObject {
         id: nav
-        function go(target) { _push(target) }
+        // `extraProps` is merged into the QML push so callers can configure
+        // the destination page (e.g. nav.go("loading", { nextTarget: "home" })).
+        function go(target, extraProps) { _push(target, extraProps) }
         function back() { if (stack.depth > 1) stack.pop() }
         function home() { while (stack.depth > 1) stack.pop() }
         // Atomically swap the top of the stack with another page. Used by
@@ -121,8 +123,12 @@ ApplicationWindow {
             else                              return "qrc:/qml/pages/MainMenuPage.qml"
         }
 
-        function _push(target) {
-            stack.push(_urlFor(target), { nav: nav })
+        function _push(target, extraProps) {
+            var props = { nav: nav }
+            if (extraProps) {
+                for (var k in extraProps) props[k] = extraProps[k]
+            }
+            stack.push(_urlFor(target), props)
         }
     }
 

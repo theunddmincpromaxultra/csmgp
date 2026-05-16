@@ -121,9 +121,30 @@ Item {
                     NeonButton {
                         text: "В МЕНЮ"
                         ghost: true
+                        // Route the exit through LoadingPage so leaving the
+                        // career mirrors the cinematic entry. The career
+                        // state stays alive during the load so the screen
+                        // can keep showing the team identity; LoadingPage
+                        // wipes it via `resetOnFinish` right before popping
+                        // back to the main menu.
                         onClicked: {
-                            game.resetToMainMenu()
-                            nav.home()
+                            nav.go("loading", {
+                                nextTarget: "home",
+                                resetOnFinish: true,
+                                headline: "ВОЗВРАЩАЕМСЯ В ГЛАВНОЕ МЕНЮ",
+                                displayTeamName: game.teamName,
+                                displayTeamTag: game.teamTag,
+                                displayManagerName: game.managerName,
+                                displayTeamLogo: game.teamLogo,
+                                loreLinesOverride: [
+                                    "Архивируем матчевые отчёты...",
+                                    "Прощаемся с тренерским штабом...",
+                                    "Снимаем баннеры со стадиона...",
+                                    "Сворачиваем кампусный лагерь...",
+                                    "Отключаем серверы аналитики...",
+                                    "Передаём ключи от штаб-квартиры..."
+                                ]
+                            })
                         }
                     }
                 }
