@@ -129,7 +129,7 @@ Item {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: modelData === "theme_loop" ? "DEFAULT" : modelData.toUpperCase().replace("_", " ")
+                                text: modelData.toUpperCase().replace("_", " ")
                                 color: game.musicTrack === modelData ? "#3fdcff" : "#7aa8c8"
                                 font.family: "Inter, Segoe UI, sans-serif"
                                 font.pixelSize: 11

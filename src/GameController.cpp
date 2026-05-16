@@ -141,8 +141,7 @@ QStringList GameController::availableMusicTracks() const
     return {
         QStringLiteral("track_1"),
         QStringLiteral("track_2"),
-        QStringLiteral("track_3"),
-        QStringLiteral("theme_loop")
+        QStringLiteral("track_3")
     };
 }
 
@@ -234,6 +233,8 @@ void GameController::loadSettings()
     m_musicVolume = s.value(QStringLiteral("musicVolume"), m_musicVolume).toDouble();
     m_musicEnabled = s.value(QStringLiteral("musicEnabled"), m_musicEnabled).toBool();
     m_musicTrack = s.value(QStringLiteral("musicTrack"), m_musicTrack).toString();
+    // Old installs may have persisted the now-removed default track. Migrate
+    // them to track_1 so the player isn't left pointing at a missing file.
     if (!availableMusicTracks().contains(m_musicTrack)) {
         m_musicTrack = QStringLiteral("track_1");
     }
