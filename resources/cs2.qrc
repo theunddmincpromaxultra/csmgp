@@ -44,7 +44,6 @@
         <file alias="logos/default_dragon.svg">logos/default_dragon.svg</file>
         <file alias="logos/default_eagle.svg">logos/default_eagle.svg</file>
         <file alias="logos/default_shield.svg">logos/default_shield.svg</file>
-        <file alias="logos/volchay_games.svg">logos/volchay_games.svg</file>
         <file alias="icons/app_icon.png">icons/app_icon.png</file>
         <file alias="icons/app_icon.svg">icons/app_icon.svg</file>
     </qresource>

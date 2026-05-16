@@ -39,8 +39,13 @@ Item {
     // Deep, almost-black backdrop. Intentionally NOT the EpicBackground used
     // elsewhere — the publisher mark should land on a clean canvas, like a
     // film studio bumper.
+    //
+    // Negative anchors.margins extend the rectangle past the StackView's 24 px
+    // margins (configured in Main.qml) so the dark canvas covers the entire
+    // window instead of letting the EpicBackground leak through the edges.
     Rectangle {
         anchors.fill: parent
+        anchors.margins: -32
         gradient: Gradient {
             orientation: Gradient.Vertical
             GradientStop { position: 0.0; color: "#04070d" }
@@ -49,61 +54,81 @@ Item {
     }
 
     // Subtle CRT-style scanlines for atmosphere, kept very low so they don't
-    // fight the logo.
+    // fight the logo. Matches the backdrop's negative margins so the scanlines
+    // cover the same full-window area.
     ScanlineOverlay {
         anchors.fill: parent
+        anchors.margins: -32
         opacity: 0.05
     }
 
     // ----- Phase 1: Volchay Games publisher mark -----------------------------
     //
-    // Centered crest + soft pulsing halo. Sits at opacity 0 until the boot
-    // sequence reaches it, then fades through full opacity and back out.
-    Item {
+    // Pure-typography publisher bumper — no graphic marks, no frame. A thin
+    // cyan rule on each side of the wordmark gives a tactical "studio bumper"
+    // feel without competing with the title that follows.
+    Column {
         id: publisher
         anchors.centerIn: parent
-        width: Math.min(parent.width * 0.55, 520)
-        height: width * 0.6
+        spacing: 14
         opacity: 0
 
-        // Pulsing halo behind the crest so the still image still feels alive
-        // during the hold phase.
-        Rectangle {
-            anchors.centerIn: parent
-            width: parent.width * 0.78
-            height: width
-            radius: width / 2
-            color: "transparent"
-            border.color: "#3fdcff"
-            border.width: 1
-            opacity: 0.18
-            SequentialAnimation on scale {
-                loops: Animation.Infinite
-                NumberAnimation { from: 0.96; to: 1.06; duration: 1100; easing.type: Easing.InOutSine }
-                NumberAnimation { from: 1.06; to: 0.96; duration: 1100; easing.type: Easing.InOutSine }
+        // Main wordmark: tracked-out caps in pure white. The huge letter
+        // spacing is what makes it read as a publisher mark instead of a
+        // generic header.
+        Row {
+            anchors.horizontalCenter: parent.horizontalCenter
+            spacing: 22
+
+            // Animated cyan rule that grows from 0 in sync with the fade-in.
+            // Sits to the left of the wordmark — its mirror sits on the right.
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 0
+                height: 2
+                radius: 1
+                color: "#3fdcff"
+                NumberAnimation on width {
+                    id: pubRuleLeftAnim
+                    from: 0; to: 80
+                    duration: 700
+                    easing.type: Easing.OutCubic
+                    running: false
+                }
+            }
+
+            Text {
+                id: publisherWordmark
+                anchors.verticalCenter: parent.verticalCenter
+                text: "VOLCHAY GAMES"
+                color: "#f1fbff"
+                font.family: "Inter, Segoe UI, sans-serif"
+                font.pixelSize: 48
+                font.weight: Font.Black
+                font.letterSpacing: 14
+            }
+
+            Rectangle {
+                anchors.verticalCenter: parent.verticalCenter
+                width: 0
+                height: 2
+                radius: 1
+                color: "#3fdcff"
+                NumberAnimation on width {
+                    id: pubRuleRightAnim
+                    from: 0; to: 80
+                    duration: 700
+                    easing.type: Easing.OutCubic
+                    running: false
+                }
             }
         }
 
-        Image {
-            id: publisherMark
-            anchors.centerIn: parent
-            width: parent.width
-            height: parent.height
-            source: "qrc:/cs2/logos/volchay_games.svg"
-            fillMode: Image.PreserveAspectFit
-            smooth: true
-            // Higher sourceSize keeps the SVG sharp on larger windows.
-            sourceSize.width: 1200
-            sourceSize.height: 560
-        }
-
-        // Small "PRESENTS" tagline under the crest. Drops in slightly after
-        // the crest itself so the eye reads the logo first.
+        // Small "PRESENTS" tagline under the wordmark. Drops in slightly
+        // after the wordmark itself so the eye reads the studio first.
         Text {
             id: presentsText
             anchors.horizontalCenter: parent.horizontalCenter
-            anchors.top: parent.bottom
-            anchors.topMargin: 4
             text: "PRESENTS"
             color: "#7aa8c8"
             font.family: "Inter, Segoe UI, sans-serif"
@@ -197,7 +222,10 @@ Item {
         id: bootSequence
         running: true
 
-        // Phase 1: Volchay Games crest in -> hold -> out.
+        // Phase 1: Volchay Games wordmark in -> hold -> out. Kick the two
+        // accent rules at the same moment the wordmark begins fading in so
+        // they land in sync.
+        ScriptAction { script: { pubRuleLeftAnim.start(); pubRuleRightAnim.start() } }
         NumberAnimation {
             target: publisher
             property: "opacity"
@@ -205,8 +233,8 @@ Item {
             duration: page.publisherInMs
             easing.type: Easing.OutCubic
         }
-        // Drop the "PRESENTS" tagline in once the crest is fully visible so
-        // the reveal feels staged rather than flat.
+        // Drop the "PRESENTS" tagline in once the wordmark is fully visible
+        // so the reveal feels staged rather than flat.
         ScriptAction { script: presentsText.opacity = 1 }
         PauseAnimation { duration: page.publisherHoldMs }
         ScriptAction { script: presentsText.opacity = 0 }
