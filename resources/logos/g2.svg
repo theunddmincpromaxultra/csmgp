@@ -1,4 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <circle cx="256" cy="256" r="220" fill="#FFFFFF" stroke="#1a1a1a" stroke-width="6"/>
-  <text x="256" y="285" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="900" font-size="150" fill="#0d0d0d">G2</text>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#cdd1c8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#cdd1c8" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer dark border -->
+  <path d="M256 24 L448 96 L448 296 C448 408 360 472 256 496 C152 472 64 408 64 296 L64 96 Z" fill="#0c0f14" stroke="#000000" stroke-width="6"/>
+  <!-- Coloured fill -->
+  <path d="M256 60 L420 122 L420 296 C420 392 348 444 256 466 C164 444 92 392 92 296 L92 122 Z" fill="url(#bg)"/>
+  <!-- Top gloss -->
+  <path d="M256 60 L420 122 L420 296 C420 392 348 444 256 466 C164 444 92 392 92 296 L92 122 Z" fill="url(#hi)"/>
+  <!-- Team glyph -->
+  <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linejoin="round">
+    <polygon points='256,140 320,180 320,260 256,300 192,260 192,180'/><polyline points='256,160 256,290' fill='none' stroke-width='10'/><polyline points='208,225 304,225' fill='none' stroke-width='10'/>
+  </g>
+  <!-- Team abbreviation -->
+  <text x="256" y="320" text-anchor="middle"
+        font-family="Inter, Segoe UI, Arial Black, sans-serif"
+        font-weight="900" font-size="132"
+        fill="#000000" letter-spacing="4">G2</text>
 </svg>

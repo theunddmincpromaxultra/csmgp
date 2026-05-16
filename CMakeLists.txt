@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(CS2Manager VERSION 0.1.0 LANGUAGES CXX)
+project(CS2Manager VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -37,10 +37,18 @@ set(CXX_HEADERS
     src/FreeAgentsModel.h
 )
 
+# Windows-specific app-icon resource: bundles the .ico file into the .exe
+# so Explorer / taskbar / Alt-Tab show the proper icon.  Not used on Linux.
+set(WINDOWS_RC_FILE "")
+if(WIN32)
+    set(WINDOWS_RC_FILE resources/app.rc)
+endif()
+
 qt_add_executable(CS2Manager WIN32 MACOSX_BUNDLE
     ${CXX_SOURCES}
     ${CXX_HEADERS}
     resources/cs2.qrc
+    ${WINDOWS_RC_FILE}
 )
 
 target_include_directories(CS2Manager PRIVATE src)

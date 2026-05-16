@@ -118,18 +118,18 @@ Item {
 
                 NeonButton {
                     Layout.fillWidth: true
-                    text: "▶  НОВАЯ ИГРА"
+                    text: "НОВАЯ ИГРА"
                     onClicked: nav.go("newgame")
                 }
                 NeonButton {
                     Layout.fillWidth: true
-                    text: "▤  ЗАГРУЗИТЬ ИГРУ"
+                    text: "ЗАГРУЗИТЬ ИГРУ"
                     onClicked: nav.go("load")
                 }
                 NeonButton {
                     Layout.fillWidth: true
                     ghost: true
-                    text: "⚙  НАСТРОЙКИ"
+                    text: "НАСТРОЙКИ"
                     onClicked: nav.go("settings")
                 }
 

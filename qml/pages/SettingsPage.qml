@@ -122,7 +122,7 @@ Item {
                         border.width: 1.5
                         Text {
                             anchors.centerIn: parent
-                            text: game.musicEnabled ? "♪ ВКЛ" : "✕ ВЫКЛ"
+                            text: game.musicEnabled ? "ВКЛ" : "ВЫКЛ"
                             color: game.musicEnabled ? "#3fdcff" : "#ff7a7a"
                             font.family: "Inter, Segoe UI, sans-serif"
                             font.pixelSize: 13

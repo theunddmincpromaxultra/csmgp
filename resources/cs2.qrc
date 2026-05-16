@@ -19,11 +19,11 @@
     <qresource prefix="/cs2">
         <file alias="data/cs2_teams.json">data/cs2_teams.json</file>
         <file alias="data/free_agents.json">data/free_agents.json</file>
-        <file alias="images/bg_inferno.svg">images/bg_inferno.svg</file>
-        <file alias="images/bg_mirage.svg">images/bg_mirage.svg</file>
-        <file alias="images/bg_dust2.svg">images/bg_dust2.svg</file>
-        <file alias="images/bg_nuke.svg">images/bg_nuke.svg</file>
-        <file alias="images/bg_anubis.svg">images/bg_anubis.svg</file>
+        <file alias="images/bg_inferno.png">images/bg_inferno.png</file>
+        <file alias="images/bg_mirage.png">images/bg_mirage.png</file>
+        <file alias="images/bg_dust2.png">images/bg_dust2.png</file>
+        <file alias="images/bg_nuke.png">images/bg_nuke.png</file>
+        <file alias="images/bg_anubis.png">images/bg_anubis.png</file>
         <file alias="logos/vitality.svg">logos/vitality.svg</file>
         <file alias="logos/spirit.svg">logos/spirit.svg</file>
         <file alias="logos/mouz.svg">logos/mouz.svg</file>
@@ -43,5 +43,7 @@
         <file alias="logos/default_eagle.svg">logos/default_eagle.svg</file>
         <file alias="logos/default_shield.svg">logos/default_shield.svg</file>
         <file alias="audio/theme_loop.wav">audio/theme_loop.wav</file>
+        <file alias="icons/app_icon.png">icons/app_icon.png</file>
+        <file alias="icons/app_icon.svg">icons/app_icon.svg</file>
     </qresource>
 </RCC>

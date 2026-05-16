@@ -30,9 +30,18 @@ int main(int argc, char *argv[])
     QGuiApplication::setOrganizationName("Quensid");
     QGuiApplication::setApplicationName("CS2Manager");
     QGuiApplication::setApplicationDisplayName("CS2 Manager");
-    QGuiApplication::setApplicationVersion("0.1.0");
+    QGuiApplication::setApplicationVersion("0.2.0");
 
     QGuiApplication app(argc, argv);
+
+    // Use the bundled CS2 Manager crest as the runtime icon. On Windows the
+    // .exe icon is supplied by app.rc + app_icon.ico, but at runtime Qt also
+    // needs an explicit QIcon for the window / taskbar / Alt-Tab list, so we
+    // load the bundled PNG here. Falls back silently if not present.
+    QIcon appIcon(QStringLiteral(":/cs2/icons/app_icon.png"));
+    if (!appIcon.isNull()) {
+        app.setWindowIcon(appIcon);
+    }
 
     // Use the cross-platform "Basic" style — we do all the visual styling
     // ourselves in QML so we want a neutral baseline.

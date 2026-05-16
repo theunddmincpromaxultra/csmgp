@@ -348,6 +348,11 @@ bool GameController::saveToSlot(int slotIndex)
     }
     const auto snapshot = snapshotCareer();
     f.write(QJsonDocument(QJsonObject::fromVariantMap(snapshot)).toJson(QJsonDocument::Indented));
+    // Must flush + close the file BEFORE rescanSlots() re-reads it, otherwise
+    // the QFile destructor is what flushes, and rescan races with the write —
+    // causing the slot to be reported empty until the next rescan.
+    f.flush();
+    f.close();
     rescanSlots();
     emit toast(QStringLiteral("Сохранено в слот ") + QString::number(slotIndex + 1));
     return true;
@@ -450,7 +455,7 @@ void GameController::simulateMatch()
     if (m_currentWeek % 8 == 0 && m_matchesPlayed > 0 && 100 * m_wins / m_matchesPlayed > 60) {
         m_trophies++;
         emit trophiesChanged();
-        emit toast(QStringLiteral("🏆 Турнир выигран! Трофеев: ") + QString::number(m_trophies));
+        emit toast(QStringLiteral("Турнир выигран! Трофеев: ") + QString::number(m_trophies));
     }
     emit matchesPlayedChanged();
     emit winsChanged();

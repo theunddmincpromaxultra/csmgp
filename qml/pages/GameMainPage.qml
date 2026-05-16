@@ -84,7 +84,7 @@ Item {
                             { label: "БЮДЖЕТ",     value: "$" + (game.budget || 0).toLocaleString(Qt.locale("en_US"), "f", 0), color: "#3fdcff" },
                             { label: "РЕПУТАЦИЯ",  value: game.reputation + " / 100", color: "#ffb84a" },
                             { label: "НЕДЕЛЯ",     value: "" + game.currentWeek, color: "#f5fbff" },
-                            { label: "ТРОФЕИ",     value: "🏆 " + game.trophies, color: "#f1d05b" }
+                            { label: "ТРОФЕИ",     value: "" + game.trophies, color: "#f1d05b" }
                         ]
                         Column {
                             spacing: 2
@@ -110,16 +110,16 @@ Item {
                 RowLayout {
                     spacing: 6
                     NeonButton {
-                        text: "▶ МАТЧ"
+                        text: "СЫГРАТЬ МАТЧ"
                         onClicked: game.simulateMatch()
                     }
                     NeonButton {
-                        text: "💾 СОХР"
+                        text: "СОХРАНИТЬ"
                         ghost: true
                         onClicked: saveDialog.open()
                     }
                     NeonButton {
-                        text: "↩ МЕНЮ"
+                        text: "В МЕНЮ"
                         ghost: true
                         onClicked: {
                             game.resetToMainMenu()
@@ -147,10 +147,10 @@ Item {
 
                     Repeater {
                         model: [
-                            { id: "overview",  label: "ОБЗОР",          glyph: "◯" },
-                            { id: "transfers", label: "ТРАНСФЕРЫ",      glyph: "⇄" },
-                            { id: "schedule",  label: "РАСПИСАНИЕ",     glyph: "📅" },
-                            { id: "slots",     label: "СЛОТЫ СОХРАНЕНИЯ", glyph: "▤" }
+                            { id: "overview",  label: "ОБЗОР",            glyph: "01" },
+                            { id: "transfers", label: "ТРАНСФЕРЫ",        glyph: "02" },
+                            { id: "schedule",  label: "РАСПИСАНИЕ",       glyph: "03" },
+                            { id: "slots",     label: "СЛОТЫ СОХРАНЕНИЯ",  glyph: "04" }
                         ]
                         Rectangle {
                             Layout.fillWidth: true
@@ -234,7 +234,7 @@ Item {
                                     { label: "ПОРАЖ.", value: "" + game.losses },
                                     { label: "WIN %",  value: (game.matchesPlayed > 0 ? Math.round(100 * game.wins / game.matchesPlayed) : 0) + "%" },
                                     { label: "СОСТАВ", value: roster.count + " чел." },
-                                    { label: "ТРОФЕИ", value: "🏆 " + game.trophies }
+                                    { label: "ТРОФЕИ", value: "" + game.trophies }
                                 ]
                                 Column {
                                     spacing: 2
@@ -274,7 +274,7 @@ Item {
                         spacing: 8
                         Text { text: "РАСПИСАНИЕ"; color: "#7aa8c8"; font.pixelSize: 11; font.weight: Font.Bold; font.letterSpacing: 3 }
                         Text {
-                            text: "Здесь появятся турниры, недельные матчи и матчдни лиги.\nПока что используй кнопку «▶ МАТЧ» в шапке, чтобы сыграть."
+                            text: "Здесь появятся турниры, недельные матчи и матчдни лиги.\nПока что используй кнопку «СЫГРАТЬ МАТЧ» в шапке, чтобы сыграть."
                             color: "#cfe5f5"
                             wrapMode: Text.WordWrap
                             font.pixelSize: 14
@@ -298,7 +298,7 @@ Item {
                                 model: 6
                                 NeonButton {
                                     width: 200; height: 44
-                                    text: "💾  СОХРАНИТЬ В СЛОТ " + (index + 1)
+                                    text: "СОХРАНИТЬ В СЛОТ " + (index + 1)
                                     onClicked: game.saveToSlot(index)
                                 }
                             }

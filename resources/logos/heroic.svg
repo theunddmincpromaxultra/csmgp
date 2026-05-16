@@ -1,4 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <path d="M256 32 L432 96 L432 304 C432 408 344 472 256 488 C168 472 80 408 80 304 L80 96 Z" fill="#E64A19" stroke="#0d0d0d" stroke-width="6"/>
-  <text x="256" y="285" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="900" font-size="150" fill="#0d0d0d">HER</text>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1d345a" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#1d345a" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer dark border -->
+  <path d="M256 24 L448 96 L448 296 C448 408 360 472 256 496 C152 472 64 408 64 296 L64 96 Z" fill="#0c0f14" stroke="#f1d05b" stroke-width="6"/>
+  <!-- Coloured fill -->
+  <path d="M256 60 L420 122 L420 296 C420 392 348 444 256 466 C164 444 92 392 92 296 L92 122 Z" fill="url(#bg)"/>
+  <!-- Top gloss -->
+  <path d="M256 60 L420 122 L420 296 C420 392 348 444 256 466 C164 444 92 392 92 296 L92 122 Z" fill="url(#hi)"/>
+  <!-- Team glyph -->
+  <g fill="#f1d05b" stroke="#f1d05b" stroke-width="2" stroke-linejoin="round">
+    <polygon points='256,140 320,180 320,260 256,300 192,260 192,180'/><polyline points='256,160 256,290' fill='none' stroke-width='10'/><polyline points='208,225 304,225' fill='none' stroke-width='10'/>
+  </g>
+  <!-- Team abbreviation -->
+  <text x="256" y="320" text-anchor="middle"
+        font-family="Inter, Segoe UI, Arial Black, sans-serif"
+        font-weight="900" font-size="132"
+        fill="#f1d05b" letter-spacing="4">HER</text>
 </svg>

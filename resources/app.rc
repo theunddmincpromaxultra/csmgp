@@ -1,0 +1,6 @@
+// Windows resource file — embeds the .ico into the .exe so File Explorer
+// and the taskbar show the proper icon for cs2-manager.exe.
+//
+// IDI_ICON1 = 1 is the conventional first-icon ID; Windows picks it up
+// automatically as the executable's application icon.
+IDI_ICON1 ICON "icons/app_icon.ico"

@@ -27,7 +27,7 @@ Item {
         sourceSize.width: root.width * 1.15
         sourceSize.height: root.height * 1.15
         fillMode: Image.PreserveAspectCrop
-        source: "qrc:/cs2/images/bg_" + backgroundName + ".svg"
+        source: "qrc:/cs2/images/bg_" + backgroundName + ".png"
         smooth: true
         opacity: 0.0
 

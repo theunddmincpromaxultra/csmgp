@@ -57,7 +57,7 @@ Item {
                     color: "#f1fbff"
                 }
                 NeonButton {
-                    text: "✓  ГОТОВО"
+                    text: "ГОТОВО"
                     enabled: page.selectedTeamIndex >= 0 && managerField.text.trim().length > 0
                     enabledLook: enabled
                     onClicked: {

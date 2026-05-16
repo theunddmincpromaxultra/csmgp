@@ -225,9 +225,9 @@ Item {
                                 }
                             }
                             NeonButton {
-                                text: "✕"
+                                text: "УДАЛИТЬ"
                                 danger: true
-                                width: 38; height: 32
+                                width: 90; height: 32
                                 onClicked: game.deleteSlot(model.index)
                             }
                         }

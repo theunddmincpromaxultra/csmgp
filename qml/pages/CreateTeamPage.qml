@@ -232,7 +232,7 @@ Item {
                         Layout.fillWidth: true
                         Item { Layout.fillWidth: true }
                         NeonButton {
-                            text: "✓  ГОТОВО"
+                            text: "ГОТОВО"
                             enabledLook: valid()
                             enabled: valid()
                             onClicked: {

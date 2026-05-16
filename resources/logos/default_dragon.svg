@@ -1,10 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g_default_dragon" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#73c45c"/>
-      <stop offset="100%" stop-color="#0d0d0d"/>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#1c5c34" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#1c5c34" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <path d="M256 32 L432 96 L432 304 C432 408 344 472 256 488 C168 472 80 408 80 304 L80 96 Z" fill="url(#g_default_dragon)" stroke="#73c45c" stroke-width="6"/>
-  <text x="256" y="305" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="900" font-size="180" fill="#fafafa">D</text>
+  <!-- Outer dark border -->
+  <path d="M256 24 L448 96 L448 296 C448 408 360 472 256 496 C152 472 64 408 64 296 L64 96 Z" fill="#0c0f14" stroke="#e8c452" stroke-width="6"/>
+  <!-- Coloured fill -->
+  <path d="M256 60 L420 122 L420 296 C420 392 348 444 256 466 C164 444 92 392 92 296 L92 122 Z" fill="url(#bg)"/>
+  <!-- Top gloss -->
+  <path d="M256 60 L420 122 L420 296 C420 392 348 444 256 466 C164 444 92 392 92 296 L92 122 Z" fill="url(#hi)"/>
+  <!-- Team glyph -->
+  <g fill="#e8c452" stroke="#f5fbe6" stroke-width="2" stroke-linejoin="round">
+    <polygon points='200,180 232,160 256,180 280,160 312,180 296,220 312,260 256,240 200,260 216,220'/><polygon points='256,180 248,210 256,230 264,210' fill='#0c0f14'/>
+  </g>
+  <!-- Team abbreviation -->
+  <text x="256" y="320" text-anchor="middle"
+        font-family="Inter, Segoe UI, Arial Black, sans-serif"
+        font-weight="900" font-size="132"
+        fill="#f5fbe6" letter-spacing="4">DRG</text>
 </svg>
