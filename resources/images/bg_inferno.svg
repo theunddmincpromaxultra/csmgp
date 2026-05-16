@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0805"/>
+      <stop offset="55%" stop-color="#3a1207"/>
+      <stop offset="100%" stop-color="#0d0302"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="50%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#ff5a1f" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#c92e0a" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3a0a01" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="church" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a0a07"/>
+      <stop offset="100%" stop-color="#000"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="960" cy="900" rx="1200" ry="500" fill="url(#ember)"/>
+
+  <!-- Distant burning hills -->
+  <path d="M0,820 L160,720 L320,790 L520,650 L680,760 L900,640 L1100,750 L1320,640 L1520,760 L1720,680 L1920,820 L1920,1080 L0,1080 Z"
+        fill="#0e0503"/>
+  <path d="M0,860 L260,800 L460,860 L660,760 L880,830 L1100,770 L1320,840 L1540,770 L1740,830 L1920,790 L1920,1080 L0,1080 Z"
+        fill="#1d0905" opacity="0.85"/>
+
+  <!-- Iconic church silhouette in the centre -->
+  <g transform="translate(820, 540)" fill="url(#church)" stroke="#ff7a3a" stroke-width="1.2" stroke-opacity="0.35">
+    <rect x="0" y="80" width="280" height="200"/>
+    <polygon points="0,80 140,0 280,80"/>
+    <rect x="120" y="-60" width="40" height="80"/>
+    <polygon points="115,-60 140,-110 165,-60"/>
+    <rect x="60" y="160" width="40" height="60" fill="#ff6b1c" opacity="0.6"/>
+    <rect x="180" y="160" width="40" height="60" fill="#ff6b1c" opacity="0.6"/>
+  </g>
+
+  <!-- Embers floating -->
+  <g fill="#ffb27a">
+    <circle cx="200" cy="780" r="2.5" opacity="0.7"/>
+    <circle cx="460" cy="660" r="2" opacity="0.5"/>
+    <circle cx="720" cy="720" r="3" opacity="0.8"/>
+    <circle cx="1020" cy="620" r="2" opacity="0.4"/>
+    <circle cx="1280" cy="700" r="3" opacity="0.6"/>
+    <circle cx="1540" cy="640" r="2.5" opacity="0.55"/>
+    <circle cx="1720" cy="760" r="2" opacity="0.4"/>
+    <circle cx="340" cy="900" r="2" opacity="0.5"/>
+    <circle cx="900" cy="940" r="3" opacity="0.65"/>
+    <circle cx="1500" cy="880" r="2" opacity="0.45"/>
+  </g>
+
+  <!-- Vignette -->
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.85"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

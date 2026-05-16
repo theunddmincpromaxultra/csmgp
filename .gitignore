@@ -1,0 +1,16 @@
+build/
+build-*/
+dist/
+out/
+.cache/
+.vscode/
+.idea/
+*.user
+*.autosave
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.o
+*.obj
+*.swp
+.DS_Store

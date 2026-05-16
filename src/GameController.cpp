@@ -1,0 +1,459 @@
+// Implementation of GameController.
+//
+// Persistence layout on disk:
+//
+//   <AppDataLocation>/saves/slot_<n>.json
+//
+// Each slot stores:
+//   {
+//     "version": 1,
+//     "manager": "...",
+//     "team": "...", "tag": "...", "logo": "qrc:/...",
+//     "isCustom": true|false,
+//     "budget": int, "reputation": int,
+//     "matchesPlayed": int, "wins": int, "losses": int,
+//     "trophies": int, "week": int,
+//     "roster": [ { ...player... }, ... ],
+//     "savedAt": "ISO 8601 string"
+//   }
+//
+// Settings (background, music volume, music on/off) are kept in QSettings
+// because they're global (not per slot).
+#include "GameController.h"
+
+#include "TeamModel.h"
+#include "SaveSlotModel.h"
+#include "RosterModel.h"
+#include "FreeAgentsModel.h"
+
+#include <QDir>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QRandomGenerator>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QVariantList>
+
+namespace {
+constexpr int kMaxSlots = 6;
+}
+
+GameController::GameController(QObject *parent)
+    : QObject(parent)
+{
+    m_teamModel = new TeamModel(this);
+    m_saveSlotModel = new SaveSlotModel(this);
+    m_rosterModel = new RosterModel(this);
+    m_freeAgentsModel = new FreeAgentsModel(this);
+
+    // Make sure the save directory exists from the start so a Save button
+    // never silently fails on a fresh install.
+    QDir().mkpath(saveDir());
+
+    loadSettings();
+    rescanSlots();
+}
+
+GameController::~GameController() = default;
+
+void GameController::setManagerName(const QString &v)
+{
+    if (m_managerName == v) return;
+    m_managerName = v;
+    emit managerNameChanged();
+}
+
+void GameController::setTeamName(const QString &v)
+{
+    if (m_teamName == v) return;
+    m_teamName = v;
+    emit teamNameChanged();
+}
+
+void GameController::setTeamLogo(const QString &v)
+{
+    if (m_teamLogo == v) return;
+    m_teamLogo = v;
+    emit teamLogoChanged();
+}
+
+void GameController::setTeamTag(const QString &v)
+{
+    if (m_teamTag == v) return;
+    m_teamTag = v;
+    emit teamTagChanged();
+}
+
+void GameController::setIsCustomTeam(bool v)
+{
+    if (m_isCustomTeam == v) return;
+    m_isCustomTeam = v;
+    emit isCustomTeamChanged();
+}
+
+void GameController::setBudget(int v)
+{
+    if (m_budget == v) return;
+    m_budget = v;
+    emit budgetChanged();
+}
+
+void GameController::setReputation(int v)
+{
+    if (m_reputation == v) return;
+    m_reputation = v;
+    emit reputationChanged();
+}
+
+QStringList GameController::availableBackgrounds() const
+{
+    return {
+        QStringLiteral("inferno"),
+        QStringLiteral("mirage"),
+        QStringLiteral("dust2"),
+        QStringLiteral("nuke"),
+        QStringLiteral("anubis")
+    };
+}
+
+QStringList GameController::availableLogos() const
+{
+    // Default logos bundled for custom teams (in addition to letting users
+    // pick a file from disk).
+    return {
+        QStringLiteral("qrc:/cs2/logos/default_wolves.svg"),
+        QStringLiteral("qrc:/cs2/logos/default_phoenix.svg"),
+        QStringLiteral("qrc:/cs2/logos/default_skull.svg"),
+        QStringLiteral("qrc:/cs2/logos/default_dragon.svg"),
+        QStringLiteral("qrc:/cs2/logos/default_eagle.svg"),
+        QStringLiteral("qrc:/cs2/logos/default_shield.svg")
+    };
+}
+
+QString GameController::musicSource() const
+{
+    return QStringLiteral("qrc:/cs2/audio/theme_loop.wav");
+}
+
+void GameController::setBackground(const QString &v)
+{
+    if (m_background == v) return;
+    m_background = v;
+    persistSettings();
+    emit backgroundChanged();
+}
+
+void GameController::setMusicVolume(double v)
+{
+    v = qBound(0.0, v, 1.0);
+    if (qFuzzyCompare(m_musicVolume, v)) return;
+    m_musicVolume = v;
+    persistSettings();
+    emit musicVolumeChanged();
+}
+
+void GameController::setMusicEnabled(bool v)
+{
+    if (m_musicEnabled == v) return;
+    m_musicEnabled = v;
+    persistSettings();
+    emit musicEnabledChanged();
+}
+
+void GameController::loadSettings()
+{
+    QSettings s;
+    m_background = s.value(QStringLiteral("background"), m_background).toString();
+    m_musicVolume = s.value(QStringLiteral("musicVolume"), m_musicVolume).toDouble();
+    m_musicEnabled = s.value(QStringLiteral("musicEnabled"), m_musicEnabled).toBool();
+    emit backgroundChanged();
+    emit musicVolumeChanged();
+    emit musicEnabledChanged();
+}
+
+void GameController::persistSettings()
+{
+    QSettings s;
+    s.setValue(QStringLiteral("background"), m_background);
+    s.setValue(QStringLiteral("musicVolume"), m_musicVolume);
+    s.setValue(QStringLiteral("musicEnabled"), m_musicEnabled);
+}
+
+QString GameController::saveDir() const
+{
+    return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation)
+           + QStringLiteral("/saves");
+}
+
+QString GameController::slotFilePath(int slotIndex) const
+{
+    return saveDir() + QStringLiteral("/slot_%1.json").arg(slotIndex);
+}
+
+QVariantMap GameController::snapshotCareer() const
+{
+    QVariantMap m;
+    m[QStringLiteral("version")] = 1;
+    m[QStringLiteral("manager")] = m_managerName;
+    m[QStringLiteral("team")] = m_teamName;
+    m[QStringLiteral("tag")] = m_teamTag;
+    m[QStringLiteral("logo")] = m_teamLogo;
+    m[QStringLiteral("isCustom")] = m_isCustomTeam;
+    m[QStringLiteral("budget")] = m_budget;
+    m[QStringLiteral("reputation")] = m_reputation;
+    m[QStringLiteral("matchesPlayed")] = m_matchesPlayed;
+    m[QStringLiteral("wins")] = m_wins;
+    m[QStringLiteral("losses")] = m_losses;
+    m[QStringLiteral("trophies")] = m_trophies;
+    m[QStringLiteral("week")] = m_currentWeek;
+    m[QStringLiteral("roster")] = m_rosterModel->toVariantList();
+    m[QStringLiteral("savedAt")] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
+    return m;
+}
+
+void GameController::restoreCareer(const QVariantMap &m)
+{
+    setManagerName(m.value(QStringLiteral("manager")).toString());
+    setTeamName(m.value(QStringLiteral("team")).toString());
+    setTeamTag(m.value(QStringLiteral("tag")).toString());
+    setTeamLogo(m.value(QStringLiteral("logo")).toString());
+    setIsCustomTeam(m.value(QStringLiteral("isCustom")).toBool());
+    setBudget(m.value(QStringLiteral("budget")).toInt());
+    setReputation(m.value(QStringLiteral("reputation")).toInt());
+    m_matchesPlayed = m.value(QStringLiteral("matchesPlayed")).toInt();
+    m_wins = m.value(QStringLiteral("wins")).toInt();
+    m_losses = m.value(QStringLiteral("losses")).toInt();
+    m_trophies = m.value(QStringLiteral("trophies")).toInt();
+    m_currentWeek = m.value(QStringLiteral("week")).toInt();
+    emit matchesPlayedChanged();
+    emit winsChanged();
+    emit lossesChanged();
+    emit trophiesChanged();
+    emit currentWeekChanged();
+    m_rosterModel->setFromVariantList(m.value(QStringLiteral("roster")).toList());
+}
+
+void GameController::rescanSlots()
+{
+    QVariantList list;
+    for (int i = 0; i < kMaxSlots; ++i) {
+        QVariantMap entry;
+        entry[QStringLiteral("index")] = i;
+        QFile f(slotFilePath(i));
+        if (f.open(QIODevice::ReadOnly)) {
+            const auto doc = QJsonDocument::fromJson(f.readAll());
+            if (doc.isObject()) {
+                const auto obj = doc.object();
+                entry[QStringLiteral("empty")] = false;
+                entry[QStringLiteral("manager")] = obj.value(QStringLiteral("manager")).toString();
+                entry[QStringLiteral("team")] = obj.value(QStringLiteral("team")).toString();
+                entry[QStringLiteral("tag")] = obj.value(QStringLiteral("tag")).toString();
+                entry[QStringLiteral("logo")] = obj.value(QStringLiteral("logo")).toString();
+                entry[QStringLiteral("budget")] = obj.value(QStringLiteral("budget")).toInt();
+                entry[QStringLiteral("reputation")] = obj.value(QStringLiteral("reputation")).toInt();
+                entry[QStringLiteral("matchesPlayed")] = obj.value(QStringLiteral("matchesPlayed")).toInt();
+                entry[QStringLiteral("wins")] = obj.value(QStringLiteral("wins")).toInt();
+                entry[QStringLiteral("losses")] = obj.value(QStringLiteral("losses")).toInt();
+                entry[QStringLiteral("trophies")] = obj.value(QStringLiteral("trophies")).toInt();
+                entry[QStringLiteral("week")] = obj.value(QStringLiteral("week")).toInt();
+                entry[QStringLiteral("savedAt")] = obj.value(QStringLiteral("savedAt")).toString();
+                entry[QStringLiteral("rosterSize")] = obj.value(QStringLiteral("roster")).toArray().size();
+
+                // Compute win rate for the slot card so QML doesn't have to.
+                const int mp = entry[QStringLiteral("matchesPlayed")].toInt();
+                const int w = entry[QStringLiteral("wins")].toInt();
+                entry[QStringLiteral("winRate")] = mp > 0
+                    ? int(qRound(100.0 * w / mp)) : 0;
+            }
+        }
+        if (!entry.contains(QStringLiteral("empty"))) {
+            entry[QStringLiteral("empty")] = true;
+        }
+        list.append(entry);
+    }
+    m_saveSlotModel->setSlots(list);
+    emit slotsChanged();
+}
+
+void GameController::startCustomCareer(const QString &teamName, const QString &teamTag,
+                                       const QString &logo, const QString &managerName)
+{
+    setIsCustomTeam(true);
+    setTeamName(teamName);
+    setTeamTag(teamTag);
+    setTeamLogo(logo);
+    setManagerName(managerName);
+    setBudget(1000000);
+    setReputation(35);   // custom teams start with low reputation
+    m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
+    m_currentWeek = 1;
+    emit matchesPlayedChanged();
+    emit winsChanged();
+    emit lossesChanged();
+    emit trophiesChanged();
+    emit currentWeekChanged();
+    m_rosterModel->clear();
+}
+
+void GameController::startExistingCareer(int teamIndex, const QString &managerName)
+{
+    const auto data = m_teamModel->teamAt(teamIndex);
+    if (data.isEmpty()) {
+        emit toast(QStringLiteral("Не удалось найти команду"));
+        return;
+    }
+    setIsCustomTeam(false);
+    setTeamName(data.value(QStringLiteral("name")).toString());
+    setTeamTag(data.value(QStringLiteral("tag")).toString());
+    setTeamLogo(data.value(QStringLiteral("logo")).toString());
+    setManagerName(managerName);
+    setBudget(data.value(QStringLiteral("budget")).toInt());
+    setReputation(data.value(QStringLiteral("reputation")).toInt());
+    m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
+    m_currentWeek = 1;
+    emit matchesPlayedChanged();
+    emit winsChanged();
+    emit lossesChanged();
+    emit trophiesChanged();
+    emit currentWeekChanged();
+    m_rosterModel->setFromVariantList(data.value(QStringLiteral("roster")).toList());
+}
+
+bool GameController::loadSlot(int slotIndex)
+{
+    QFile f(slotFilePath(slotIndex));
+    if (!f.open(QIODevice::ReadOnly)) {
+        emit toast(QStringLiteral("Слот пуст"));
+        return false;
+    }
+    const auto doc = QJsonDocument::fromJson(f.readAll());
+    if (!doc.isObject()) {
+        emit toast(QStringLiteral("Файл сохранения повреждён"));
+        return false;
+    }
+    restoreCareer(doc.object().toVariantMap());
+    emit toast(QStringLiteral("Загружено: ") + m_teamName);
+    return true;
+}
+
+bool GameController::saveToSlot(int slotIndex)
+{
+    QDir().mkpath(saveDir());
+    QFile f(slotFilePath(slotIndex));
+    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        emit toast(QStringLiteral("Не удалось записать слот"));
+        return false;
+    }
+    const auto snapshot = snapshotCareer();
+    f.write(QJsonDocument(QJsonObject::fromVariantMap(snapshot)).toJson(QJsonDocument::Indented));
+    rescanSlots();
+    emit toast(QStringLiteral("Сохранено в слот ") + QString::number(slotIndex + 1));
+    return true;
+}
+
+bool GameController::deleteSlot(int slotIndex)
+{
+    QFile f(slotFilePath(slotIndex));
+    if (!f.exists()) return false;
+    if (!f.remove()) {
+        emit toast(QStringLiteral("Не удалось удалить слот"));
+        return false;
+    }
+    rescanSlots();
+    emit toast(QStringLiteral("Слот ") + QString::number(slotIndex + 1) + QStringLiteral(" очищен"));
+    return true;
+}
+
+void GameController::resetToMainMenu()
+{
+    // Clear in-memory career state but keep settings and slot files intact.
+    setManagerName(QString());
+    setTeamName(QString());
+    setTeamTag(QString());
+    setTeamLogo(QStringLiteral("qrc:/cs2/logos/default_wolves.svg"));
+    setIsCustomTeam(false);
+    setBudget(1000000);
+    setReputation(50);
+    m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
+    m_currentWeek = 1;
+    emit matchesPlayedChanged();
+    emit winsChanged();
+    emit lossesChanged();
+    emit trophiesChanged();
+    emit currentWeekChanged();
+    m_rosterModel->clear();
+}
+
+bool GameController::signPlayer(int freeAgentIndex)
+{
+    QVariantMap player = m_freeAgentsModel->playerAt(freeAgentIndex);
+    if (player.isEmpty()) {
+        emit toast(QStringLiteral("Игрок не найден"));
+        return false;
+    }
+    const int cost = player.value(QStringLiteral("price")).toInt();
+    if (cost > m_budget) {
+        emit toast(QStringLiteral("Не хватает бюджета: нужно $") + QString::number(cost));
+        return false;
+    }
+    if (m_rosterModel->rowCount() >= 7) {
+        emit toast(QStringLiteral("Ростер заполнен (макс. 7 игроков)"));
+        return false;
+    }
+    setBudget(m_budget - cost);
+    m_freeAgentsModel->removePlayerAt(freeAgentIndex);
+    m_rosterModel->addPlayer(player);
+    emit toast(QStringLiteral("Подписан: ") + player.value(QStringLiteral("nickname")).toString());
+    return true;
+}
+
+bool GameController::releasePlayer(int rosterIndex)
+{
+    QVariantMap player = m_rosterModel->playerAt(rosterIndex);
+    if (player.isEmpty()) return false;
+    // Selling refunds half of the original buyout — keeps the economy honest.
+    const int refund = player.value(QStringLiteral("price")).toInt() / 2;
+    setBudget(m_budget + refund);
+    m_rosterModel->removePlayerAt(rosterIndex);
+    m_freeAgentsModel->addPlayer(player);
+    emit toast(QStringLiteral("Освобождён: ") + player.value(QStringLiteral("nickname")).toString()
+               + QStringLiteral(" (+$") + QString::number(refund) + QStringLiteral(")"));
+    return true;
+}
+
+void GameController::simulateMatch()
+{
+    if (m_rosterModel->rowCount() < 5) {
+        emit toast(QStringLiteral("Нужно минимум 5 игроков, чтобы выйти на матч"));
+        return;
+    }
+    // Win probability scales with average roster rating and reputation.
+    const double avg = m_rosterModel->averageRating();
+    const double prob = qBound(0.15, (avg - 65) / 30.0 + (m_reputation - 50) / 100.0 + 0.5, 0.9);
+    const bool win = QRandomGenerator::global()->generateDouble() < prob;
+    m_matchesPlayed++;
+    if (win) {
+        m_wins++;
+        setReputation(qMin(100, m_reputation + 2));
+        setBudget(m_budget + 50000);
+        emit toast(QStringLiteral("Победа! +$50000, +2 репутация"));
+    } else {
+        m_losses++;
+        setReputation(qMax(0, m_reputation - 1));
+        setBudget(m_budget + 15000);
+        emit toast(QStringLiteral("Поражение. +$15000"));
+    }
+    m_currentWeek++;
+    // Every 8 weeks award a trophy if win rate > 60%.
+    if (m_currentWeek % 8 == 0 && m_matchesPlayed > 0 && 100 * m_wins / m_matchesPlayed > 60) {
+        m_trophies++;
+        emit trophiesChanged();
+        emit toast(QStringLiteral("🏆 Турнир выигран! Трофеев: ") + QString::number(m_trophies));
+    }
+    emit matchesPlayedChanged();
+    emit winsChanged();
+    emit lossesChanged();
+    emit currentWeekChanged();
+}

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <path d="M256 36 L476 256 L256 476 L36 256 Z" fill="#86F2F6" stroke="#0d1417" stroke-width="6"/>
+  <text x="256" y="285" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="900" font-size="150" fill="#0d0d0d">SPR</text>
+</svg>

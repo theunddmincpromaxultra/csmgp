@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2914"/>
+      <stop offset="50%" stop-color="#8a6a3a"/>
+      <stop offset="100%" stop-color="#c9a06c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Dust haze -->
+  <radialGradient id="haze" cx="50%" cy="60%" r="70%">
+    <stop offset="0%" stop-color="#e1bf80" stop-opacity="0.55"/>
+    <stop offset="100%" stop-color="#e1bf80" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#haze)"/>
+
+  <!-- A site cliff -->
+  <path d="M0,580 L420,500 L640,570 L860,490 L1080,560 L1300,480 L1520,560 L1740,500 L1920,580 L1920,1080 L0,1080 Z"
+        fill="#74511d"/>
+  <path d="M0,720 L300,660 L580,720 L860,640 L1140,720 L1420,650 L1700,720 L1920,680 L1920,1080 L0,1080 Z"
+        fill="#5a3d12" opacity="0.95"/>
+
+  <!-- Iconic Long-A double doors / B-site silhouettes -->
+  <g fill="#2c1f0c" stroke="#dca657" stroke-width="0.8" stroke-opacity="0.35">
+    <rect x="540" y="500" width="240" height="220"/>
+    <rect x="1140" y="500" width="240" height="220"/>
+    <rect x="600" y="540" width="40" height="180" fill="#dca657" opacity="0.18"/>
+    <rect x="680" y="540" width="40" height="180" fill="#dca657" opacity="0.18"/>
+    <rect x="1200" y="540" width="40" height="180" fill="#dca657" opacity="0.18"/>
+    <rect x="1280" y="540" width="40" height="180" fill="#dca657" opacity="0.18"/>
+  </g>
+
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#1a0d04" stop-opacity="0.85"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

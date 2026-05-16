@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Vitality",
+    "tag": "VIT",
+    "country": "France",
+    "logo": "qrc:/cs2/logos/vitality.svg",
+    "reputation": 95,
+    "budget": 3500000,
+    "worldRank": 1,
+    "founded": 2013,
+    "roster": [
+      { "nickname": "ZywOo", "fullName": "Mathieu Herbaut", "country": "France", "role": "AWPer", "age": 24, "rating": 1.34, "kdr": 1.38, "headshots": 41, "clutches": 78, "mapPool": "Mirage, Inferno, Anubis, Nuke, Ancient", "price": 2200000 },
+      { "nickname": "apEX", "fullName": "Dan Madesclaire", "country": "France", "role": "IGL / Entry", "age": 33, "rating": 1.02, "kdr": 1.01, "headshots": 48, "clutches": 35, "mapPool": "Mirage, Inferno, Nuke, Ancient, Anubis", "price": 850000 },
+      { "nickname": "flameZ", "fullName": "Shahar Shushan", "country": "Israel", "role": "Entry", "age": 21, "rating": 1.18, "kdr": 1.20, "headshots": 52, "clutches": 41, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 1400000 },
+      { "nickname": "mezii", "fullName": "William Merriman", "country": "United Kingdom", "role": "Support", "age": 26, "rating": 1.11, "kdr": 1.10, "headshots": 47, "clutches": 39, "mapPool": "Mirage, Inferno, Ancient, Anubis", "price": 1100000 },
+      { "nickname": "ropz", "fullName": "Robin Kool", "country": "Estonia", "role": "Lurker / Rifler", "age": 25, "rating": 1.22, "kdr": 1.18, "headshots": 50, "clutches": 60, "mapPool": "Mirage, Inferno, Nuke, Anubis, Ancient, Train", "price": 1700000 }
+    ]
+  },
+  {
+    "name": "Team Spirit",
+    "tag": "SPR",
+    "country": "Russia",
+    "logo": "qrc:/cs2/logos/spirit.svg",
+    "reputation": 93,
+    "budget": 3000000,
+    "worldRank": 2,
+    "founded": 2014,
+    "roster": [
+      { "nickname": "donk", "fullName": "Danil Kryshkovets", "country": "Russia", "role": "Rifler", "age": 18, "rating": 1.38, "kdr": 1.40, "headshots": 55, "clutches": 51, "mapPool": "Inferno, Mirage, Anubis, Nuke", "price": 2400000 },
+      { "nickname": "sh1ro", "fullName": "Dmitriy Sokolov", "country": "Russia", "role": "AWPer", "age": 23, "rating": 1.21, "kdr": 1.18, "headshots": 30, "clutches": 65, "mapPool": "Mirage, Inferno, Nuke, Ancient", "price": 1800000 },
+      { "nickname": "chopper", "fullName": "Leonid Vishnyakov", "country": "Russia", "role": "IGL", "age": 29, "rating": 1.05, "kdr": 1.03, "headshots": 46, "clutches": 33, "mapPool": "Inferno, Mirage, Nuke, Anubis", "price": 950000 },
+      { "nickname": "magixx", "fullName": "Robert Abasov", "country": "Russia", "role": "Rifler", "age": 22, "rating": 1.14, "kdr": 1.12, "headshots": 49, "clutches": 37, "mapPool": "Mirage, Inferno, Ancient, Nuke", "price": 1200000 },
+      { "nickname": "zont1x", "fullName": "Myroslav Plakhotia", "country": "Ukraine", "role": "Support", "age": 19, "rating": 1.10, "kdr": 1.08, "headshots": 51, "clutches": 32, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1050000 }
+    ]
+  },
+  {
+    "name": "MOUZ",
+    "tag": "MZ",
+    "country": "Europe",
+    "logo": "qrc:/cs2/logos/mouz.svg",
+    "reputation": 90,
+    "budget": 2700000,
+    "worldRank": 3,
+    "founded": 2002,
+    "roster": [
+      { "nickname": "torzsi", "fullName": "Adam Torzsas", "country": "Hungary", "role": "AWPer", "age": 21, "rating": 1.18, "kdr": 1.16, "headshots": 28, "clutches": 60, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1600000 },
+      { "nickname": "Brollan", "fullName": "Ludvig Brolin", "country": "Sweden", "role": "Rifler", "age": 23, "rating": 1.14, "kdr": 1.12, "headshots": 48, "clutches": 38, "mapPool": "Mirage, Inferno, Nuke, Ancient", "price": 1250000 },
+      { "nickname": "Jimpphat", "fullName": "Jimi Salo", "country": "Finland", "role": "Entry", "age": 19, "rating": 1.16, "kdr": 1.14, "headshots": 53, "clutches": 36, "mapPool": "Inferno, Mirage, Anubis, Nuke", "price": 1300000 },
+      { "nickname": "Spinx", "fullName": "Lotan Giladi", "country": "Israel", "role": "Rifler", "age": 24, "rating": 1.15, "kdr": 1.13, "headshots": 49, "clutches": 42, "mapPool": "Mirage, Inferno, Anubis, Nuke, Ancient", "price": 1350000 },
+      { "nickname": "xertioN", "fullName": "Dorian Berman", "country": "Israel", "role": "IGL / Support", "age": 21, "rating": 1.08, "kdr": 1.06, "headshots": 47, "clutches": 34, "mapPool": "Inferno, Mirage, Anubis", "price": 1000000 }
+    ]
+  },
+  {
+    "name": "FaZe Clan",
+    "tag": "FAZE",
+    "country": "Europe",
+    "logo": "qrc:/cs2/logos/faze.svg",
+    "reputation": 88,
+    "budget": 2500000,
+    "worldRank": 4,
+    "founded": 2010,
+    "roster": [
+      { "nickname": "karrigan", "fullName": "Finn Andersen", "country": "Denmark", "role": "IGL", "age": 34, "rating": 1.00, "kdr": 0.98, "headshots": 45, "clutches": 40, "mapPool": "Mirage, Inferno, Nuke, Ancient, Anubis", "price": 700000 },
+      { "nickname": "rain", "fullName": "Havard Nygaard", "country": "Norway", "role": "Entry", "age": 30, "rating": 1.10, "kdr": 1.08, "headshots": 52, "clutches": 30, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 900000 },
+      { "nickname": "broky", "fullName": "Helvijs Saukants", "country": "Latvia", "role": "AWPer", "age": 23, "rating": 1.17, "kdr": 1.15, "headshots": 30, "clutches": 58, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1500000 },
+      { "nickname": "frozen", "fullName": "David Cernansky", "country": "Slovakia", "role": "Rifler", "age": 24, "rating": 1.16, "kdr": 1.14, "headshots": 49, "clutches": 42, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 1400000 },
+      { "nickname": "EliGE", "fullName": "Jonathan Jablonowski", "country": "United States", "role": "Rifler", "age": 28, "rating": 1.13, "kdr": 1.10, "headshots": 50, "clutches": 39, "mapPool": "Mirage, Inferno, Nuke, Ancient, Anubis", "price": 1250000 }
+    ]
+  },
+  {
+    "name": "NAVI",
+    "tag": "NAVI",
+    "country": "Ukraine",
+    "logo": "qrc:/cs2/logos/navi.svg",
+    "reputation": 87,
+    "budget": 2400000,
+    "worldRank": 5,
+    "founded": 2009,
+    "roster": [
+      { "nickname": "w0nderful", "fullName": "Ihor Zhdanov", "country": "Ukraine", "role": "AWPer", "age": 20, "rating": 1.18, "kdr": 1.16, "headshots": 29, "clutches": 55, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1600000 },
+      { "nickname": "iM", "fullName": "Ivan Mihai", "country": "Romania", "role": "Rifler", "age": 24, "rating": 1.10, "kdr": 1.08, "headshots": 48, "clutches": 36, "mapPool": "Mirage, Inferno, Anubis, Ancient", "price": 1050000 },
+      { "nickname": "Aleksib", "fullName": "Aleksi Virolainen", "country": "Finland", "role": "IGL", "age": 28, "rating": 1.02, "kdr": 1.00, "headshots": 44, "clutches": 33, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 800000 },
+      { "nickname": "jL", "fullName": "Justinas Lekavicius", "country": "Lithuania", "role": "Rifler", "age": 23, "rating": 1.15, "kdr": 1.13, "headshots": 50, "clutches": 41, "mapPool": "Mirage, Inferno, Anubis, Nuke, Ancient", "price": 1350000 },
+      { "nickname": "b1t", "fullName": "Valeriy Vakhovskyi", "country": "Ukraine", "role": "Rifler", "age": 22, "rating": 1.13, "kdr": 1.11, "headshots": 51, "clutches": 38, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1250000 }
+    ]
+  },
+  {
+    "name": "G2 Esports",
+    "tag": "G2",
+    "country": "Europe",
+    "logo": "qrc:/cs2/logos/g2.svg",
+    "reputation": 86,
+    "budget": 2400000,
+    "worldRank": 6,
+    "founded": 2014,
+    "roster": [
+      { "nickname": "NiKo", "fullName": "Nikola Kovac", "country": "Bosnia", "role": "Rifler", "age": 28, "rating": 1.22, "kdr": 1.20, "headshots": 56, "clutches": 50, "mapPool": "Mirage, Inferno, Nuke, Ancient, Anubis", "price": 1900000 },
+      { "nickname": "m0NESY", "fullName": "Ilya Osipov", "country": "Russia", "role": "AWPer", "age": 20, "rating": 1.26, "kdr": 1.24, "headshots": 32, "clutches": 60, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 2100000 },
+      { "nickname": "huNter-", "fullName": "Nemanja Kovac", "country": "Bosnia", "role": "Rifler", "age": 27, "rating": 1.10, "kdr": 1.08, "headshots": 50, "clutches": 36, "mapPool": "Mirage, Inferno, Nuke, Anubis, Ancient", "price": 1000000 },
+      { "nickname": "malbsMd", "fullName": "Mario Samayoa", "country": "Guatemala", "role": "Rifler", "age": 20, "rating": 1.14, "kdr": 1.12, "headshots": 49, "clutches": 40, "mapPool": "Mirage, Inferno, Anubis, Ancient", "price": 1250000 },
+      { "nickname": "hyped", "fullName": "Christopher Xavier", "country": "Brazil", "role": "IGL", "age": 23, "rating": 1.05, "kdr": 1.03, "headshots": 45, "clutches": 34, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 850000 }
+    ]
+  },
+  {
+    "name": "The MongolZ",
+    "tag": "TMZ",
+    "country": "Mongolia",
+    "logo": "qrc:/cs2/logos/mongolz.svg",
+    "reputation": 85,
+    "budget": 2200000,
+    "worldRank": 7,
+    "founded": 2016,
+    "roster": [
+      { "nickname": "910", "fullName": "Garidmagnai Byambasuren", "country": "Mongolia", "role": "Rifler", "age": 21, "rating": 1.18, "kdr": 1.16, "headshots": 53, "clutches": 42, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 1400000 },
+      { "nickname": "Senzu", "fullName": "Ariunbold Bayar", "country": "Mongolia", "role": "AWPer", "age": 22, "rating": 1.16, "kdr": 1.14, "headshots": 28, "clutches": 55, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1350000 },
+      { "nickname": "bLitz", "fullName": "Khuriltbal Suren", "country": "Mongolia", "role": "Entry", "age": 22, "rating": 1.12, "kdr": 1.10, "headshots": 50, "clutches": 35, "mapPool": "Inferno, Mirage, Anubis", "price": 1100000 },
+      { "nickname": "mzinho", "fullName": "Usukhbayar Banzragch", "country": "Mongolia", "role": "Support", "age": 23, "rating": 1.08, "kdr": 1.06, "headshots": 47, "clutches": 33, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 950000 },
+      { "nickname": "Techno", "fullName": "Erdenetsogt Gantulga", "country": "Mongolia", "role": "IGL", "age": 24, "rating": 1.05, "kdr": 1.03, "headshots": 44, "clutches": 31, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 850000 }
+    ]
+  },
+  {
+    "name": "Astralis",
+    "tag": "AST",
+    "country": "Denmark",
+    "logo": "qrc:/cs2/logos/astralis.svg",
+    "reputation": 84,
+    "budget": 2100000,
+    "worldRank": 8,
+    "founded": 2016,
+    "roster": [
+      { "nickname": "device", "fullName": "Nicolai Reedtz", "country": "Denmark", "role": "AWPer", "age": 30, "rating": 1.18, "kdr": 1.16, "headshots": 32, "clutches": 60, "mapPool": "Mirage, Inferno, Nuke, Anubis, Ancient", "price": 1500000 },
+      { "nickname": "stavn", "fullName": "Martin Lund", "country": "Denmark", "role": "Rifler", "age": 24, "rating": 1.14, "kdr": 1.12, "headshots": 48, "clutches": 40, "mapPool": "Mirage, Inferno, Anubis, Ancient", "price": 1250000 },
+      { "nickname": "jabbi", "fullName": "Jakob Nygaard", "country": "Denmark", "role": "Entry", "age": 23, "rating": 1.10, "kdr": 1.08, "headshots": 51, "clutches": 35, "mapPool": "Inferno, Mirage, Anubis, Nuke", "price": 1000000 },
+      { "nickname": "Staehr", "fullName": "Victor Staehr", "country": "Denmark", "role": "Support", "age": 21, "rating": 1.06, "kdr": 1.04, "headshots": 46, "clutches": 32, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 900000 },
+      { "nickname": "cadiaN", "fullName": "Casper Moller", "country": "Denmark", "role": "IGL", "age": 30, "rating": 1.00, "kdr": 0.98, "headshots": 43, "clutches": 31, "mapPool": "Mirage, Inferno, Nuke, Anubis, Ancient", "price": 750000 }
+    ]
+  },
+  {
+    "name": "FURIA",
+    "tag": "FUR",
+    "country": "Brazil",
+    "logo": "qrc:/cs2/logos/furia.svg",
+    "reputation": 82,
+    "budget": 1900000,
+    "worldRank": 9,
+    "founded": 2017,
+    "roster": [
+      { "nickname": "FalleN", "fullName": "Gabriel Toledo", "country": "Brazil", "role": "IGL / AWPer", "age": 34, "rating": 1.05, "kdr": 1.02, "headshots": 35, "clutches": 50, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 900000 },
+      { "nickname": "KSCERATO", "fullName": "Kaike Cerato", "country": "Brazil", "role": "Rifler", "age": 25, "rating": 1.18, "kdr": 1.16, "headshots": 52, "clutches": 45, "mapPool": "Mirage, Inferno, Anubis, Ancient", "price": 1400000 },
+      { "nickname": "yuurih", "fullName": "Yuri Santos", "country": "Brazil", "role": "Rifler", "age": 24, "rating": 1.14, "kdr": 1.12, "headshots": 49, "clutches": 40, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1250000 },
+      { "nickname": "YEKINDAR", "fullName": "Mareks Galinskis", "country": "Latvia", "role": "Entry", "age": 25, "rating": 1.16, "kdr": 1.14, "headshots": 51, "clutches": 38, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 1350000 },
+      { "nickname": "molodoy", "fullName": "Danil Golubenko", "country": "Kazakhstan", "role": "AWPer", "age": 19, "rating": 1.12, "kdr": 1.10, "headshots": 28, "clutches": 50, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1150000 }
+    ]
+  },
+  {
+    "name": "3DMAX",
+    "tag": "3DM",
+    "country": "France",
+    "logo": "qrc:/cs2/logos/3dmax.svg",
+    "reputation": 78,
+    "budget": 1500000,
+    "worldRank": 10,
+    "founded": 2014,
+    "roster": [
+      { "nickname": "Lucky", "fullName": "Lucas Chastang", "country": "France", "role": "AWPer", "age": 24, "rating": 1.14, "kdr": 1.12, "headshots": 30, "clutches": 52, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1200000 },
+      { "nickname": "Maka", "fullName": "Lambert Prigent", "country": "France", "role": "Rifler", "age": 28, "rating": 1.10, "kdr": 1.08, "headshots": 47, "clutches": 38, "mapPool": "Mirage, Inferno, Anubis, Ancient", "price": 950000 },
+      { "nickname": "hAdji", "fullName": "Lucas Mouhajer", "country": "France", "role": "Rifler", "age": 25, "rating": 1.12, "kdr": 1.10, "headshots": 50, "clutches": 36, "mapPool": "Mirage, Inferno, Anubis", "price": 1000000 },
+      { "nickname": "Djoko", "fullName": "Damien Decize", "country": "France", "role": "IGL", "age": 28, "rating": 1.04, "kdr": 1.02, "headshots": 44, "clutches": 32, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 750000 },
+      { "nickname": "bodyy", "fullName": "Alexandre Pianaro", "country": "France", "role": "Support", "age": 28, "rating": 1.05, "kdr": 1.03, "headshots": 45, "clutches": 33, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 800000 }
+    ]
+  },
+  {
+    "name": "Heroic",
+    "tag": "HER",
+    "country": "Denmark",
+    "logo": "qrc:/cs2/logos/heroic.svg",
+    "reputation": 75,
+    "budget": 1400000,
+    "worldRank": 11,
+    "founded": 2016,
+    "roster": [
+      { "nickname": "yxngstxr", "fullName": "Lukas Frydrich", "country": "Czech Republic", "role": "Entry", "age": 21, "rating": 1.10, "kdr": 1.08, "headshots": 50, "clutches": 35, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 950000 },
+      { "nickname": "tN1R", "fullName": "Tanir Ali", "country": "Kazakhstan", "role": "AWPer", "age": 19, "rating": 1.13, "kdr": 1.11, "headshots": 28, "clutches": 52, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 1100000 },
+      { "nickname": "Lake", "fullName": "Ludvig Boldt", "country": "Sweden", "role": "Rifler", "age": 22, "rating": 1.08, "kdr": 1.06, "headshots": 48, "clutches": 36, "mapPool": "Mirage, Inferno, Anubis, Ancient", "price": 850000 },
+      { "nickname": "sirah", "fullName": "Liam Ghattas", "country": "United Kingdom", "role": "Rifler", "age": 21, "rating": 1.06, "kdr": 1.04, "headshots": 47, "clutches": 33, "mapPool": "Mirage, Inferno, Nuke", "price": 800000 },
+      { "nickname": "Tricolor", "fullName": "Justin Sanmaalaha", "country": "Sweden", "role": "IGL", "age": 28, "rating": 1.00, "kdr": 0.98, "headshots": 44, "clutches": 30, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 700000 }
+    ]
+  },
+  {
+    "name": "paiN Gaming",
+    "tag": "PAIN",
+    "country": "Brazil",
+    "logo": "qrc:/cs2/logos/pain.svg",
+    "reputation": 74,
+    "budget": 1300000,
+    "worldRank": 12,
+    "founded": 2010,
+    "roster": [
+      { "nickname": "biguzera", "fullName": "Bruno Aquino", "country": "Brazil", "role": "AWPer", "age": 25, "rating": 1.14, "kdr": 1.12, "headshots": 30, "clutches": 50, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 1100000 },
+      { "nickname": "snow", "fullName": "Bruno Martinelli", "country": "Brazil", "role": "Rifler", "age": 23, "rating": 1.12, "kdr": 1.10, "headshots": 49, "clutches": 38, "mapPool": "Mirage, Inferno, Anubis", "price": 1000000 },
+      { "nickname": "kauez", "fullName": "Kaue Garcia", "country": "Brazil", "role": "Entry", "age": 22, "rating": 1.10, "kdr": 1.08, "headshots": 51, "clutches": 36, "mapPool": "Inferno, Mirage, Anubis, Nuke", "price": 900000 },
+      { "nickname": "Lucaozy", "fullName": "Lucas Neves", "country": "Brazil", "role": "Rifler", "age": 22, "rating": 1.08, "kdr": 1.06, "headshots": 48, "clutches": 34, "mapPool": "Mirage, Inferno, Nuke, Anubis", "price": 850000 },
+      { "nickname": "dgt", "fullName": "Diego Tavares", "country": "Brazil", "role": "IGL", "age": 26, "rating": 1.02, "kdr": 1.00, "headshots": 44, "clutches": 31, "mapPool": "Mirage, Inferno, Anubis, Nuke", "price": 700000 }
+    ]
+  }
+]

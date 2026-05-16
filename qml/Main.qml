@@ -1,0 +1,169 @@
+// Root QML scene of CS2 Manager.
+//
+// Responsibilities:
+//   * Open a 1280x780 ApplicationWindow with a frosted, animated CS2 backdrop
+//   * Drive the page-to-page navigation via a StackView
+//   * Run a looping epic theme using QtMultimedia. Volume and on/off are
+//     bound to GameController properties so the Settings screen controls
+//     them live.
+//
+// Pages know nothing about each other — they push/pop the next page through
+// the `nav` API exposed by this file (`nav.go("settings")`). This keeps each
+// page self-contained.
+
+import QtQuick
+import QtQuick.Window
+import QtQuick.Controls.Basic
+import QtQuick.Layouts
+import QtMultimedia
+import "components"
+import "pages"
+
+ApplicationWindow {
+    id: root
+    width: 1280
+    height: 780
+    minimumWidth: 1024
+    minimumHeight: 640
+    visible: true
+    title: "CS2 Manager"
+    color: "#04060a"
+
+    // Animated CS2-themed backdrop. Source is bound to `game.background` so the
+    // Settings page can hot-swap between maps.
+    EpicBackground {
+        id: bg
+        anchors.fill: parent
+        backgroundName: game.background
+    }
+
+    // Optional CRT-style scanline overlay for extra atmosphere.
+    ScanlineOverlay {
+        anchors.fill: parent
+        opacity: 0.08
+    }
+
+    // -- Music ----------------------------------------------------------------
+    //
+    // QtMultimedia MediaPlayer with AudioOutput. The audio file is bundled in
+    // the qrc as a loop-ready WAV; we restart it on EndOfMedia so it plays
+    // forever.
+    MediaPlayer {
+        id: music
+        source: game.musicSource
+        loops: MediaPlayer.Infinite
+        audioOutput: AudioOutput {
+            id: audio
+            volume: game.musicEnabled ? game.musicVolume : 0
+        }
+        Component.onCompleted: if (game.musicEnabled) music.play()
+    }
+
+    // React to live changes from the Settings screen (volume slider / mute).
+    Connections {
+        target: game
+        function onMusicEnabledChanged() {
+            if (game.musicEnabled) {
+                if (music.playbackState !== MediaPlayer.PlayingState) music.play()
+            } else {
+                music.pause()
+            }
+        }
+    }
+
+    // -- Navigation API exposed to pages via `nav` context property -----------
+    //
+    // We use a StackView with explicit slide+fade transitions for a modern
+    // animated feel. Pages call `nav.go("settings")` etc.
+    QtObject {
+        id: nav
+        function go(target) { _push(target) }
+        function back() { if (stack.depth > 1) stack.pop() }
+        function home() { while (stack.depth > 1) stack.pop() }
+
+        function _push(target) {
+            var url = ""
+            if      (target === "settings")   url = "qrc:/qml/pages/SettingsPage.qml"
+            else if (target === "load")       url = "qrc:/qml/pages/LoadGamePage.qml"
+            else if (target === "newgame")    url = "qrc:/qml/pages/NewGameChoicePage.qml"
+            else if (target === "create")     url = "qrc:/qml/pages/CreateTeamPage.qml"
+            else if (target === "choose")     url = "qrc:/qml/pages/ChooseTeamPage.qml"
+            else if (target === "ingame")     url = "qrc:/qml/pages/GameMainPage.qml"
+            else if (target === "transfers")  url = "qrc:/qml/pages/TransfersPage.qml"
+            else                              url = "qrc:/qml/pages/MainMenuPage.qml"
+            stack.push(url, { nav: nav })
+        }
+    }
+
+    StackView {
+        id: stack
+        anchors.fill: parent
+        anchors.margins: 24
+        initialItem: "qrc:/qml/pages/MainMenuPage.qml"
+        // Pass nav as a property on initial item too.
+        Component.onCompleted: if (currentItem) currentItem.nav = nav
+
+        pushEnter: Transition {
+            ParallelAnimation {
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 320; easing.type: Easing.OutCubic }
+                NumberAnimation { property: "y"; from: 24; to: 0; duration: 320; easing.type: Easing.OutCubic }
+            }
+        }
+        pushExit: Transition {
+            NumberAnimation { property: "opacity"; from: 1; to: 0; duration: 200 }
+        }
+        popEnter: Transition {
+            ParallelAnimation {
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 280 }
+                NumberAnimation { property: "y"; from: -24; to: 0; duration: 280 }
+            }
+        }
+        popExit: Transition {
+            NumberAnimation { property: "opacity"; from: 1; to: 0; duration: 200 }
+        }
+    }
+
+    // Toast: small notification at the bottom that listens to game.toast(msg).
+    Rectangle {
+        id: toast
+        property string text: ""
+        radius: 10
+        color: "#0f1822"
+        border.color: "#3aa0ff"
+        border.width: 1
+        opacity: 0
+        height: toastLabel.implicitHeight + 24
+        width: Math.min(parent.width - 64, toastLabel.implicitWidth + 64)
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 28
+        anchors.horizontalCenter: parent.horizontalCenter
+        z: 1000
+
+        Text {
+            id: toastLabel
+            anchors.centerIn: parent
+            text: toast.text
+            color: "#e8f4ff"
+            font.family: "Inter, Segoe UI, sans-serif"
+            font.pixelSize: 14
+            font.weight: Font.Medium
+        }
+
+        Behavior on opacity { NumberAnimation { duration: 220 } }
+
+        Timer {
+            id: toastTimer
+            interval: 2400
+            onTriggered: toast.opacity = 0
+        }
+    }
+
+    Connections {
+        target: game
+        function onToast(message) {
+            toast.text = message
+            toast.opacity = 1
+            toastTimer.restart()
+        }
+    }
+}

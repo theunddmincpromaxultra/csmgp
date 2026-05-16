@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#040a14"/>
+      <stop offset="55%" stop-color="#0c1a2a"/>
+      <stop offset="100%" stop-color="#1d3450"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Moon -->
+  <circle cx="1480" cy="240" r="80" fill="#d8e1ec" opacity="0.85"/>
+  <radialGradient id="moonGlow" cx="77%" cy="22%" r="20%">
+    <stop offset="0%" stop-color="#aac7e4" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#aac7e4" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#moonGlow)"/>
+
+  <!-- Cooling towers + reactor block -->
+  <g fill="#0b1825" stroke="#5fb9ff" stroke-width="1" stroke-opacity="0.4">
+    <path d="M260,820 C260,540 340,520 380,520 C420,520 500,540 500,820 Z"/>
+    <path d="M620,820 C620,540 700,520 740,520 C780,520 860,540 860,820 Z"/>
+    <rect x="980" y="500" width="640" height="320"/>
+    <rect x="1020" y="540" width="60" height="60" fill="#5fb9ff" opacity="0.18"/>
+    <rect x="1120" y="540" width="60" height="60" fill="#5fb9ff" opacity="0.18"/>
+    <rect x="1220" y="540" width="60" height="60" fill="#5fb9ff" opacity="0.18"/>
+    <rect x="1320" y="540" width="60" height="60" fill="#5fb9ff" opacity="0.18"/>
+    <rect x="1420" y="540" width="60" height="60" fill="#5fb9ff" opacity="0.18"/>
+    <rect x="1520" y="540" width="60" height="60" fill="#5fb9ff" opacity="0.18"/>
+    <rect x="1020" y="640" width="60" height="60" fill="#5fb9ff" opacity="0.12"/>
+    <rect x="1120" y="640" width="60" height="60" fill="#5fb9ff" opacity="0.12"/>
+    <rect x="1220" y="640" width="60" height="60" fill="#5fb9ff" opacity="0.12"/>
+    <rect x="1320" y="640" width="60" height="60" fill="#5fb9ff" opacity="0.12"/>
+    <rect x="1420" y="640" width="60" height="60" fill="#5fb9ff" opacity="0.12"/>
+    <rect x="1520" y="640" width="60" height="60" fill="#5fb9ff" opacity="0.12"/>
+  </g>
+
+  <!-- Distant treeline -->
+  <path d="M0,860 L120,820 L240,860 L380,820 L520,860 L680,820 L820,860 L960,820 L1100,860 L1240,820 L1400,860 L1560,820 L1720,860 L1920,820 L1920,1080 L0,1080 Z"
+        fill="#04101c"/>
+
+  <radialGradient id="vig" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.9"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

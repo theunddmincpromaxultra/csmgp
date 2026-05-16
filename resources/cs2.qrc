@@ -1,0 +1,47 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file alias="Main.qml">../qml/Main.qml</file>
+        <file alias="components/EpicBackground.qml">../qml/components/EpicBackground.qml</file>
+        <file alias="components/NeonButton.qml">../qml/components/NeonButton.qml</file>
+        <file alias="components/HudCard.qml">../qml/components/HudCard.qml</file>
+        <file alias="components/StatBar.qml">../qml/components/StatBar.qml</file>
+        <file alias="components/ScanlineOverlay.qml">../qml/components/ScanlineOverlay.qml</file>
+        <file alias="components/HudHeader.qml">../qml/components/HudHeader.qml</file>
+        <file alias="pages/MainMenuPage.qml">../qml/pages/MainMenuPage.qml</file>
+        <file alias="pages/SettingsPage.qml">../qml/pages/SettingsPage.qml</file>
+        <file alias="pages/LoadGamePage.qml">../qml/pages/LoadGamePage.qml</file>
+        <file alias="pages/NewGameChoicePage.qml">../qml/pages/NewGameChoicePage.qml</file>
+        <file alias="pages/CreateTeamPage.qml">../qml/pages/CreateTeamPage.qml</file>
+        <file alias="pages/ChooseTeamPage.qml">../qml/pages/ChooseTeamPage.qml</file>
+        <file alias="pages/GameMainPage.qml">../qml/pages/GameMainPage.qml</file>
+        <file alias="pages/TransfersPage.qml">../qml/pages/TransfersPage.qml</file>
+    </qresource>
+    <qresource prefix="/cs2">
+        <file alias="data/cs2_teams.json">data/cs2_teams.json</file>
+        <file alias="data/free_agents.json">data/free_agents.json</file>
+        <file alias="images/bg_inferno.svg">images/bg_inferno.svg</file>
+        <file alias="images/bg_mirage.svg">images/bg_mirage.svg</file>
+        <file alias="images/bg_dust2.svg">images/bg_dust2.svg</file>
+        <file alias="images/bg_nuke.svg">images/bg_nuke.svg</file>
+        <file alias="images/bg_anubis.svg">images/bg_anubis.svg</file>
+        <file alias="logos/vitality.svg">logos/vitality.svg</file>
+        <file alias="logos/spirit.svg">logos/spirit.svg</file>
+        <file alias="logos/mouz.svg">logos/mouz.svg</file>
+        <file alias="logos/faze.svg">logos/faze.svg</file>
+        <file alias="logos/navi.svg">logos/navi.svg</file>
+        <file alias="logos/g2.svg">logos/g2.svg</file>
+        <file alias="logos/mongolz.svg">logos/mongolz.svg</file>
+        <file alias="logos/astralis.svg">logos/astralis.svg</file>
+        <file alias="logos/furia.svg">logos/furia.svg</file>
+        <file alias="logos/3dmax.svg">logos/3dmax.svg</file>
+        <file alias="logos/heroic.svg">logos/heroic.svg</file>
+        <file alias="logos/pain.svg">logos/pain.svg</file>
+        <file alias="logos/default_wolves.svg">logos/default_wolves.svg</file>
+        <file alias="logos/default_phoenix.svg">logos/default_phoenix.svg</file>
+        <file alias="logos/default_skull.svg">logos/default_skull.svg</file>
+        <file alias="logos/default_dragon.svg">logos/default_dragon.svg</file>
+        <file alias="logos/default_eagle.svg">logos/default_eagle.svg</file>
+        <file alias="logos/default_shield.svg">logos/default_shield.svg</file>
+        <file alias="audio/theme_loop.wav">audio/theme_loop.wav</file>
+    </qresource>
+</RCC>
