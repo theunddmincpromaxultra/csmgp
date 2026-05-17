@@ -107,6 +107,38 @@ Item {
                     }
                 }
 
+                // Calendar block: date label + advance-day button. Sits between
+                // the key-stats grid and the action buttons so the player
+                // can glance at the current date without losing the action
+                // CTAs on the far right.
+                ColumnLayout {
+                    Layout.preferredWidth: 220
+                    spacing: 2
+                    Text {
+                        text: "ДАТА"
+                        color: "#5d8aa8"
+                        font.family: "Inter, Segoe UI, sans-serif"
+                        font.pixelSize: 10
+                        font.weight: Font.Bold
+                        font.letterSpacing: 1.6
+                    }
+                    Text {
+                        text: game.currentDateLabel
+                        color: "#f1d05b"
+                        font.family: "Inter, Segoe UI, sans-serif"
+                        font.pixelSize: 14
+                        font.weight: Font.Black
+                        elide: Text.ElideRight
+                        Layout.fillWidth: true
+                    }
+                    NeonButton {
+                        text: "СЛЕДУЮЩИЙ ДЕНЬ"
+                        ghost: true
+                        Layout.preferredHeight: 32
+                        onClicked: game.advanceDay()
+                    }
+                }
+
                 RowLayout {
                     spacing: 6
                     NeonButton {
@@ -171,7 +203,10 @@ Item {
                             { id: "overview",  label: "ОБЗОР",            glyph: "01" },
                             { id: "transfers", label: "ТРАНСФЕРЫ",        glyph: "02" },
                             { id: "schedule",  label: "РАСПИСАНИЕ",       glyph: "03" },
-                            { id: "slots",     label: "СЛОТЫ СОХРАНЕНИЯ",  glyph: "04" }
+                            { id: "mail",      label: "ПОЧТА",            glyph: "04" },
+                            { id: "chat",      label: "РАЗГОВОР",         glyph: "05" },
+                            { id: "staff",     label: "ШТАТ",             glyph: "06" },
+                            { id: "slots",     label: "СЛОТЫ СОХРАНЕНИЯ",  glyph: "07" }
                         ]
                         Rectangle {
                             Layout.fillWidth: true
@@ -222,6 +257,9 @@ Item {
                     anchors.margins: 0
                     sourceComponent: page.activeTab === "transfers" ? transfersInline
                                   : page.activeTab === "schedule"  ? schedulePlaceholder
+                                  : page.activeTab === "mail"      ? mailInline
+                                  : page.activeTab === "chat"      ? chatInline
+                                  : page.activeTab === "staff"     ? staffInline
                                   : page.activeTab === "slots"     ? slotsPlaceholder
                                                                    : overviewTab
                 }
@@ -283,6 +321,28 @@ Item {
                 Component {
                     id: transfersInline
                     TransfersPage {
+                        nav: page.nav
+                    }
+                }
+
+                // ---- Mail / Chat / Staff: each lives in its own QML file under
+                // qml/pages/ and is loaded inline so the surrounding hub
+                // chrome (top bar, sidebar) keeps its place.
+                Component {
+                    id: mailInline
+                    MailPage {
+                        nav: page.nav
+                    }
+                }
+                Component {
+                    id: chatInline
+                    ChatPage {
+                        nav: page.nav
+                    }
+                }
+                Component {
+                    id: staffInline
+                    StaffPage {
                         nav: page.nav
                     }
                 }

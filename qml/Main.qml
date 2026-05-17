@@ -123,6 +123,9 @@ ApplicationWindow {
             else if (target === "boot")       return "qrc:/qml/pages/BootSplashPage.qml"
             else if (target === "ingame")     return "qrc:/qml/pages/GameMainPage.qml"
             else if (target === "transfers")  return "qrc:/qml/pages/TransfersPage.qml"
+            else if (target === "mail")       return "qrc:/qml/pages/MailPage.qml"
+            else if (target === "chat")       return "qrc:/qml/pages/ChatPage.qml"
+            else if (target === "staff")      return "qrc:/qml/pages/StaffPage.qml"
             else                              return "qrc:/qml/pages/MainMenuPage.qml"
         }
 

@@ -67,6 +67,17 @@ class GameController : public QObject
     Q_PROPERTY(int trophies READ trophies NOTIFY trophiesChanged)
     Q_PROPERTY(int currentWeek READ currentWeek NOTIFY currentWeekChanged)
 
+    // In-game calendar — separate from currentWeek so the player can advance
+    // single days without playing a match. m_current{Day,Month,Year} hold the
+    // absolute date; helper string properties give QML pre-formatted Russian
+    // labels for the HUD.
+    Q_PROPERTY(int currentDay READ currentDay NOTIFY currentDateChanged)
+    Q_PROPERTY(int currentMonth READ currentMonth NOTIFY currentDateChanged)
+    Q_PROPERTY(int currentYear READ currentYear NOTIFY currentDateChanged)
+    Q_PROPERTY(QString currentDateLabel READ currentDateLabel NOTIFY currentDateChanged)
+    Q_PROPERTY(QString currentWeekdayLabel READ currentWeekdayLabel NOTIFY currentDateChanged)
+    Q_PROPERTY(QString currentMonthLabel READ currentMonthLabel NOTIFY currentDateChanged)
+
     // Settings — persisted globally (not per slot).
     Q_PROPERTY(QString background READ background WRITE setBackground NOTIFY backgroundChanged)
     Q_PROPERTY(QString musicTrack READ musicTrack WRITE setMusicTrack NOTIFY musicTrackChanged)
@@ -107,6 +118,12 @@ public:
     int losses() const { return m_losses; }
     int trophies() const { return m_trophies; }
     int currentWeek() const { return m_currentWeek; }
+    int currentDay() const { return m_currentDay; }
+    int currentMonth() const { return m_currentMonth; }
+    int currentYear() const { return m_currentYear; }
+    QString currentDateLabel() const;
+    QString currentWeekdayLabel() const;
+    QString currentMonthLabel() const;
 
     QString background() const { return m_background; }
     void setBackground(const QString &v);
@@ -168,6 +185,11 @@ public slots:
     // Trigger a "play next match" simulation — updates stats.
     void simulateMatch();
 
+    // Advance the in-game calendar by one day (rolls month/year over, bumps
+    // currentWeek every Monday). Wired to the "Следующий день" button in the
+    // GameMainPage top bar.
+    void advanceDay();
+
 signals:
     void managerNameChanged();
     void managerProfileChanged();
@@ -182,6 +204,7 @@ signals:
     void lossesChanged();
     void trophiesChanged();
     void currentWeekChanged();
+    void currentDateChanged();
     void backgroundChanged();
     void musicTrackChanged();
     void musicSourceChanged();
@@ -219,6 +242,12 @@ private:
     int m_losses = 0;
     int m_trophies = 0;
     int m_currentWeek = 1;
+
+    // In-game calendar — default is January 1, 2026 to align with the
+    // "Сезон 2026" lore baked into the existing overview tab.
+    int m_currentDay = 1;
+    int m_currentMonth = 1;
+    int m_currentYear = 2026;
 
     QString m_background = QStringLiteral("mirage_night");
     QString m_musicTrack = QStringLiteral("track_1");

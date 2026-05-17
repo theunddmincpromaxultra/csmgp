@@ -19,6 +19,9 @@
         <file alias="pages/ChooseTeamPage.qml">../qml/pages/ChooseTeamPage.qml</file>
         <file alias="pages/GameMainPage.qml">../qml/pages/GameMainPage.qml</file>
         <file alias="pages/TransfersPage.qml">../qml/pages/TransfersPage.qml</file>
+        <file alias="pages/MailPage.qml">../qml/pages/MailPage.qml</file>
+        <file alias="pages/ChatPage.qml">../qml/pages/ChatPage.qml</file>
+        <file alias="pages/StaffPage.qml">../qml/pages/StaffPage.qml</file>
     </qresource>
     <qresource prefix="/cs2">
         <file alias="data/cs2_teams.json">data/cs2_teams.json</file>
