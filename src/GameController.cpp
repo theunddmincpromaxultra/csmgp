@@ -44,6 +44,29 @@
 
 namespace {
 constexpr int kMaxSlots = 6;
+
+// Russian calendar labels. The HUD displays the date in Cyrillic so we
+// resolve the names manually instead of relying on QLocale, which depends
+// on whether the user's system has Russian locale data installed.
+const QString kWeekdaysShort[7] = {
+    QStringLiteral("ПН"), QStringLiteral("ВТ"), QStringLiteral("СР"),
+    QStringLiteral("ЧТ"), QStringLiteral("ПТ"), QStringLiteral("СБ"),
+    QStringLiteral("ВС")
+};
+const QString kMonthsGenitive[12] = {
+    QStringLiteral("января"),   QStringLiteral("февраля"),
+    QStringLiteral("марта"),    QStringLiteral("апреля"),
+    QStringLiteral("мая"),      QStringLiteral("июня"),
+    QStringLiteral("июля"),     QStringLiteral("августа"),
+    QStringLiteral("сентября"), QStringLiteral("октября"),
+    QStringLiteral("ноября"),   QStringLiteral("декабря")
+};
+const QString kMonthsShort[12] = {
+    QStringLiteral("ЯНВ"), QStringLiteral("ФЕВ"), QStringLiteral("МАР"),
+    QStringLiteral("АПР"), QStringLiteral("МАЙ"), QStringLiteral("ИЮН"),
+    QStringLiteral("ИЮЛ"), QStringLiteral("АВГ"), QStringLiteral("СЕН"),
+    QStringLiteral("ОКТ"), QStringLiteral("НОЯ"), QStringLiteral("ДЕК")
+};
 }
 
 GameController::GameController(QObject *parent)
@@ -111,6 +134,34 @@ void GameController::setReputation(int v)
     if (m_reputation == v) return;
     m_reputation = v;
     emit reputationChanged();
+}
+
+QString GameController::currentWeekdayLabel() const
+{
+    const QDate d(m_currentYear, m_currentMonth, m_currentDay);
+    if (!d.isValid()) return QStringLiteral("—");
+    // QDate::dayOfWeek() returns 1=Monday .. 7=Sunday.
+    return kWeekdaysShort[(d.dayOfWeek() - 1) % 7];
+}
+
+QString GameController::currentMonthLabel() const
+{
+    const int idx = qBound(1, m_currentMonth, 12) - 1;
+    return kMonthsShort[idx];
+}
+
+QString GameController::currentDateLabel() const
+{
+    const QDate d(m_currentYear, m_currentMonth, m_currentDay);
+    if (!d.isValid()) {
+        return QStringLiteral("—");
+    }
+    const QString weekday = kWeekdaysShort[(d.dayOfWeek() - 1) % 7];
+    const int idx = qBound(1, m_currentMonth, 12) - 1;
+    return weekday + QStringLiteral(", ")
+           + QString::number(m_currentDay) + QStringLiteral(" ")
+           + kMonthsGenitive[idx] + QStringLiteral(" ")
+           + QString::number(m_currentYear);
 }
 
 QStringList GameController::availableBackgrounds() const
@@ -390,6 +441,9 @@ QVariantMap GameController::snapshotCareer() const
     m[QStringLiteral("losses")] = m_losses;
     m[QStringLiteral("trophies")] = m_trophies;
     m[QStringLiteral("week")] = m_currentWeek;
+    m[QStringLiteral("calendarDay")] = m_currentDay;
+    m[QStringLiteral("calendarMonth")] = m_currentMonth;
+    m[QStringLiteral("calendarYear")] = m_currentYear;
     m[QStringLiteral("roster")] = m_rosterModel->toVariantList();
     m[QStringLiteral("savedAt")] = QDateTime::currentDateTimeUtc().toString(Qt::ISODate);
 
@@ -424,11 +478,29 @@ void GameController::restoreCareer(const QVariantMap &m)
     m_losses = m.value(QStringLiteral("losses")).toInt();
     m_trophies = m.value(QStringLiteral("trophies")).toInt();
     m_currentWeek = m.value(QStringLiteral("week")).toInt();
+    // Restore the calendar. Older slots (saved before the calendar feature)
+    // simply lack these keys — default back to Jan 1, 2026 so the HUD has
+    // something sensible to render.
+    {
+        const int day   = m.value(QStringLiteral("calendarDay"), 1).toInt();
+        const int month = m.value(QStringLiteral("calendarMonth"), 1).toInt();
+        const int year  = m.value(QStringLiteral("calendarYear"), 2026).toInt();
+        if (QDate(year, month, day).isValid()) {
+            m_currentDay = day;
+            m_currentMonth = month;
+            m_currentYear = year;
+        } else {
+            m_currentDay = 1;
+            m_currentMonth = 1;
+            m_currentYear = 2026;
+        }
+    }
     emit matchesPlayedChanged();
     emit winsChanged();
     emit lossesChanged();
     emit trophiesChanged();
     emit currentWeekChanged();
+    emit currentDateChanged();
     m_rosterModel->setFromVariantList(m.value(QStringLiteral("roster")).toList());
 
     // Restore the extended manager profile from version-2 saves. Version-1
@@ -520,11 +592,15 @@ void GameController::startCustomCareer(const QString &teamName, const QString &t
     setReputation(35);   // custom teams start with low reputation
     m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
     m_currentWeek = 1;
+    m_currentDay = 1;
+    m_currentMonth = 1;
+    m_currentYear = 2026;
     emit matchesPlayedChanged();
     emit winsChanged();
     emit lossesChanged();
     emit trophiesChanged();
     emit currentWeekChanged();
+    emit currentDateChanged();
     m_rosterModel->clear();
 }
 
@@ -544,11 +620,15 @@ void GameController::startExistingCareer(int teamIndex, const QString &managerNa
     setReputation(data.value(QStringLiteral("reputation")).toInt());
     m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
     m_currentWeek = 1;
+    m_currentDay = 1;
+    m_currentMonth = 1;
+    m_currentYear = 2026;
     emit matchesPlayedChanged();
     emit winsChanged();
     emit lossesChanged();
     emit trophiesChanged();
     emit currentWeekChanged();
+    emit currentDateChanged();
     m_rosterModel->setFromVariantList(data.value(QStringLiteral("roster")).toList());
 }
 
@@ -614,11 +694,15 @@ void GameController::resetToMainMenu()
     setReputation(50);
     m_matchesPlayed = m_wins = m_losses = m_trophies = 0;
     m_currentWeek = 1;
+    m_currentDay = 1;
+    m_currentMonth = 1;
+    m_currentYear = 2026;
     emit matchesPlayedChanged();
     emit winsChanged();
     emit lossesChanged();
     emit trophiesChanged();
     emit currentWeekChanged();
+    emit currentDateChanged();
     m_rosterModel->clear();
     // Clear the manager profile so the Select Manager page presents a fresh
     // canvas when the user starts another new game.
@@ -710,6 +794,31 @@ bool GameController::releasePlayer(int rosterIndex)
     emit toast(QStringLiteral("Освобождён: ") + player.value(QStringLiteral("nickname")).toString()
                + QStringLiteral(" (+$") + QString::number(refund) + QStringLiteral(")"));
     return true;
+}
+
+void GameController::advanceDay()
+{
+    // Roll the calendar forward by exactly one day. Use QDate::addDays so
+    // month- and year-end rollover (including leap years) is handled by Qt.
+    QDate d(m_currentYear, m_currentMonth, m_currentDay);
+    if (!d.isValid()) {
+        // Defensive: if persistence ever lands us on an invalid date, snap
+        // back to the season epoch so the UI keeps moving.
+        d = QDate(2026, 1, 1);
+    }
+    d = d.addDays(1);
+    m_currentDay   = d.day();
+    m_currentMonth = d.month();
+    m_currentYear  = d.year();
+    emit currentDateChanged();
+
+    // Bump m_currentWeek when we land on Monday so the existing НЕДЕЛЯ HUD
+    // stat keeps pace with the calendar. We deliberately do NOT touch
+    // matchesPlayed/wins/losses here — advanceDay is just a fast-forward.
+    if (d.dayOfWeek() == 1) {
+        m_currentWeek++;
+        emit currentWeekChanged();
+    }
 }
 
 void GameController::simulateMatch()
